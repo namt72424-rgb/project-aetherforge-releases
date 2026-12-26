@@ -1,0 +1,239 @@
+name: Publish Native Desktop Installers (Tauri v2)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish (defaults to v<version> from src-tauri/tauri.conf.json)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-installers-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-installers:
+    name: Build ${{ matrix.os_label }} (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            os_label: Windows
+            target: x86_64-pc-windows-msvc
+          - platform: ubuntu-22.04
+            os_label: Linux
+            target: x86_64-unknown-linux-gnu
+    runs-on: ${{ matrix.platform }}
+
+    steps:
+      - name: Checkout binary-only release repository
+        uses: actions/checkout@v4
+
+      - name: Assert zero source or sourcemap files in repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          forbidden="$(find . -not -path './.git/*' -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.map' \))"
+          if [ -n "$forbidden" ]; then
+            echo "ERROR: Forbidden TypeScript or sourcemap files detected in binary-only repository:"
+            echo "$forbidden"
+            exit 1
+          fi
+          echo "Verified: 0 .ts, .tsx, or .map files found."
+
+      - name: Verify pre-compiled bundle and Tauri config
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f dist-desktop/index.html || {
+            echo "ERROR: Missing pre-compiled dist-desktop/index.html bundle."
+            exit 1
+          }
+          test -f src-tauri/tauri.conf.json || {
+            echo "ERROR: Missing src-tauri/tauri.conf.json."
+            exit 1
+          }
+          if command -v python3 >/dev/null 2>&1; then
+            PY_BIN=python3
+          else
+            PY_BIN=python
+          fi
+          "$PY_BIN" - <<'PY'
+          import json, sys
+          with open("src-tauri/tauri.conf.json", "r", encoding="utf-8") as fh:
+              cfg = json.load(fh)
+          build = cfg.get("build", {})
+          before = build.get("beforeBuildCommand")
+          dist = build.get("frontendDist")
+          if before != "":
+              print(f"ERROR: Expected build.beforeBuildCommand == '', got {before!r}", file=sys.stderr)
+              sys.exit(1)
+          if dist != "../dist-desktop":
+              print(f"ERROR: Expected build.frontendDist == '../dist-desktop', got {dist!r}", file=sys.stderr)
+              sys.exit(1)
+          print(f"Verified tauri.conf.json: version={cfg.get('version')}, beforeBuildCommand='', frontendDist='../dist-desktop'")
+          PY
+
+      - name: Install Linux Tauri system dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libssl-dev \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libxdo-dev
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cache Rust build artifacts
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Install cargo-binstall
+        uses: taiki-e/install-action@cargo-binstall
+
+      - name: Install Tauri CLI v2
+        shell: bash
+        run: cargo binstall --no-confirm --locked --version "^2.0.0" tauri-cli
+
+      - name: Build native Tauri v2 installers (no npm / no TS compile)
+        shell: bash
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: ${{ matrix.platform == 'ubuntu-22.04' && '1' || '' }}
+        run: |
+          set -euo pipefail
+          cargo tauri build --target "${{ matrix.target }}"
+
+      - name: Collect platform installer artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle_dir="src-tauri/target/${{ matrix.target }}/release/bundle"
+          rm -rf dist-installers
+          mkdir -p dist-installers
+
+          if [ "${{ matrix.platform }}" = "windows-latest" ]; then
+            find "$bundle_dir/nsis" -maxdepth 1 -type f -name '*.exe' -exec cp -v {} dist-installers/ \;
+            find "$bundle_dir/msi" -maxdepth 1 -type f -name '*.msi' -exec cp -v {} dist-installers/ \;
+          else
+            find "$bundle_dir/appimage" -maxdepth 1 -type f -name '*.AppImage' -exec cp -v {} dist-installers/ \;
+            find "$bundle_dir/deb" -maxdepth 1 -type f -name '*.deb' -exec cp -v {} dist-installers/ \;
+          fi
+
+          count="$(find dist-installers -maxdepth 1 -type f | wc -l | tr -d ' ')"
+          if [ "$count" -eq 0 ]; then
+            echo "ERROR: No installer artifacts found in $bundle_dir."
+            exit 1
+          fi
+          echo "Collected $count installer artifact(s):"
+          ls -lh dist-installers/
+
+      - name: Upload platform installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: installers-${{ matrix.os_label }}
+          path: dist-installers/*
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Generate SHA256SUMS.txt & Publish GitHub Release
+    needs: build-installers
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout binary-only release repository
+        uses: actions/checkout@v4
+
+      - name: Resolve release tag and metadata
+        id: meta
+        shell: bash
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          set -euo pipefail
+          if [ "$REF_TYPE" = "tag" ]; then
+            RELEASE_TAG="$REF_NAME"
+          elif [ -n "$INPUT_TAG" ]; then
+            RELEASE_TAG="$INPUT_TAG"
+          else
+            VERSION="$(python3 -c "import json; print(json.load(open('src-tauri/tauri.conf.json'))['version'])")"
+            RELEASE_TAG="v${VERSION}"
+          fi
+          echo "tag=${RELEASE_TAG}" >> "$GITHUB_OUTPUT"
+          echo "Publishing release tag: ${RELEASE_TAG}"
+
+      - name: Download built installer artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: installers-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f SHA256SUMS.txt release-assets/SHA256SUMS.txt
+          mapfile -t files < <(find release-assets -maxdepth 1 -type f -printf '%f\n' | LC_ALL=C sort)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "ERROR: No downloaded installer artifacts found in release-assets/."
+            exit 1
+          fi
+          (
+            cd release-assets
+            sha256sum "${files[@]}" > ../SHA256SUMS.txt
+          )
+          echo "Generated SHA256SUMS.txt:"
+          cat SHA256SUMS.txt
+
+      - name: Publish installers to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "PROJECT AETHERFORGE ${{ steps.meta.outputs.tag }} - OMEGA REALITY (Full PC Edition)"
+          body: |
+            ## PROJECT AETHERFORGE ${{ steps.meta.outputs.tag }} "OMEGA REALITY" — Full PC Edition
+
+            ### English
+            - **Windows (x64):** `.exe` (NSIS Setup) and `.msi` (Windows Installer).
+            - **Linux (x64):** `.AppImage` (portable executable) and `.deb` (Ubuntu/Debian package).
+            - **Android / Mobile:** Play the Web Demo mobile touch mode at https://aetherforge-web-demo.pages.dev (native installers target Windows & Linux x64).
+            - **Integrity Verification:** Verify downloaded files against the attached `SHA256SUMS.txt` (`Get-FileHash` on Windows PowerShell, `sha256sum -c` on Linux).
+            - **License:** Proprietary closed-source software. Binary-only distribution. `Copyright (c) 2026 Project Aetherforge. All Rights Reserved.`
+
+            ### Tieng Viet
+            - **Windows (x64):** `.exe` (NSIS Setup) va `.msi` (Windows Installer).
+            - **Linux (x64):** `.AppImage` (chay truc tiep khong can cai dat) va `.deb` (goi Ubuntu/Debian).
+            - **Android / Di dong:** Trai nghiem ban Web Demo ho tro cam ung tai https://aetherforge-web-demo.pages.dev (bo cai dat native chi ho tro Windows & Linux x64).
+            - **Kiem tra toan ven:** Doi chieu ma bam SHA-256 bang tep `SHA256SUMS.txt` dinh kem (`Get-FileHash` tren Windows PowerShell, `sha256sum -c` tren Linux).
+            - **Ban quyen:** Phan mem dong nguon doc quyen. Chi phan phoi tep nhi phan. `Copyright (c) 2026 Project Aetherforge. All Rights Reserved.`
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+          files: |
+            release-assets/*
+            SHA256SUMS.txt

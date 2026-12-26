@@ -1,0 +1,23 @@
+{
+  "version": "4.0.0",
+  "schemaVersion": 6,
+  "releaseDate": "2026-12-26",
+  "channel": "stable",
+  "edition": "omega-reality",
+  "license": "Proprietary - All Rights Reserved (c) 2026 Project Aetherforge",
+  "copyright": "Copyright (c) 2026 Project Aetherforge. All Rights Reserved. Proprietary Closed-Source Software.",
+  "notesVi": "Bản v4.0.0 \"OMEGA REALITY\" — Kiến trúc Zen-CAD HUB (>92% khung nhìn 3D thoáng), Đạo Diễn Sự Kiện Thế Giới (Siêu Bão Sấm Sét, Nhật Thực Toàn Phần, Núi Lửa Phun Trào, Cực Quang Địa Từ), Studio Đồ Họa (SSAO, God-Rays, SSR, Benchmark 5 giây, WebGPU thử nghiệm), Vòng Xoay Nhanh [Tab], Bản Đồ Chiến Thuật GPS [N], điều khiển cảm ứng di động, Bokeh DOF Photo Mode, và 11 linh kiện cơ khí/hàng không/biển sâu mới.",
+  "notesEn": "v4.0.0 \"OMEGA REALITY\" — Zen-CAD Modular HUB (>92% unobstructed 3D viewport), World Event Director (Supercell Lightning, Total Solar Eclipse, Volcanic Eruption, Geomagnetic Aurora), Graphics Quality Studio (SSAO, God-Rays, SSR, 5s Auto-Benchmark, Experimental WebGPU probe), Radial Quick Wheel [Tab], Tactical GPS World Map [N], mobile landscape touch controls, Photo Mode Bokeh DOF, and 11 new mechanical/aerospace/deep-sea parts.",
+  "highlightsVi": [
+    "Zen-CAD HUB v4.0: Giao diện nổi tối giản (>92% khung nhìn 3D), Dock 4 nút trung tâm [1..4], quy luật 1 ngăn mở duy nhất chống chồng lấn ở 1280x720 / 1920x1080 / 844x390, chế độ tự làm mờ khi lái xe và Cinema Mode [F1].",
+    "UX Chuyên Nghiệp: Vòng Xoay Nhanh [Tab] (Rover, VTOL, Tàu Đệm Từ, Bàn nâng, Hàn sửa, Radar, Bản đồ, Photo), Bản Đồ Chiến Thuật [N] đặt điểm GPS, điều khiển cảm ứng di động tự động và Photo Mode Bokeh DOF.",
+    "Đạo Diễn Sự Kiện & Đồ Họa: Siêu Bão Sấm Sét, Nhật Thực Toàn Phần, Núi Lửa Phun Trào, Cực Quang Địa Từ, Studio chất lượng (SSAO, God-Rays, SSR, Shadows, Bloom), Benchmark 5 giây và luồng gió khí động học.",
+    "11 Linh Kiện Mới & Bản Quyền Độc Quyền: Ray đệm từ, phanh Foucault, khớp tách tầng tên lửa, dù khí động, vệ tinh quỹ đạo, sonar thủy âm, tời cáp catenary, nam châm điện, cột thu lôi, đèn pha và lượng nổ lõm. (c) 2026 Project Aetherforge."
+  ],
+  "highlightsEn": [
+    "Zen-CAD HUB v4.0: Minimal floating corner pills (>92% clear 3D viewport), 4-pill bottom-center Micro-Dock [1..4], Single-Active-Drawer Law preventing overlap at 1280x720 / 1920x1080 / 844x390, 3s idle auto-fade, and [F1] Cinema Mode.",
+    "Pro-UX Toolkit: Circular Radial Quick Wheel [Tab], procedural top-down Tactical World Map [N] with click-to-set GPS Waypoints, adaptive landscape Mobile Touch Controls, and Photo Drone Bokeh DOF sliders.",
+    "World Events & Graphics Studio: Supercell Lightning, Total Solar Eclipse, Volcanic Eruption, Geomagnetic Aurora, live SSAO/God-Rays/SSR/Shadow/Bloom toggles, 5-second Auto-Benchmark, and Wind-Tunnel Streamlines.",
+    "11 New Parts & Proprietary Release: Maglev rail, eddy brake, rocket decoupler, aero parachute, orbital satellite, acoustic sonar, winch cable, electromagnet grapple, lightning rod, floodlight lamp, and shaped charge. (c) 2026 Project Aetherforge."
+  ]
+}

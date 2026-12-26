@@ -1,0 +1,17 @@
+[package]
+name = "project-aetherforge"
+version = "4.0.0"
+description = "PROJECT AETHERFORGE - 1mm Precision Open-World Engineering & Chemical Sandbox"
+authors = ["Aetherforge Engineering Team"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.0.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0", features = [] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+flate2 = { version = "1.0", default-features = false, features = ["rust_backend"] }
+sha1 = "0.10"
+base64 = "0.22"

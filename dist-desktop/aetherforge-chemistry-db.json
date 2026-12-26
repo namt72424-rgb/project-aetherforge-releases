@@ -1,0 +1,1872 @@
+{
+  "schemaVersion": "1.0.0",
+  "unitSystem": "SI (kg, m, s, K, kPa, kJ, MPa, Ohm*m)",
+  "materialCount": 45,
+  "reactionCount": 36,
+  "materials": {
+    "structural_steel": {
+      "id": "structural_steel",
+      "nameVi": "Thép Kết Cấu ASTM A36",
+      "nameEn": "Structural Steel A36",
+      "formula": "Fe-0.25%C",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 7850,
+      "molarMassKgMol": 0.0558,
+      "specificHeatJKgK": 490,
+      "thermalConductivityWMK": 50.2,
+      "meltingPointK": 1783,
+      "boilingPointK": 3134,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 250,
+      "resistivityOhmM": 1.43e-7,
+      "acidCorrosionSensitivity": 0.045,
+      "waterReactive": false,
+      "colorHex": 9345962,
+      "metalness": 0.82,
+      "roughness": 0.36,
+      "textureKey": "steel"
+    },
+    "carbon_steel": {
+      "id": "carbon_steel",
+      "nameVi": "Thép Cacbon Cao Cấp 1045",
+      "nameEn": "High-Carbon Steel 1045",
+      "formula": "Fe-0.45%C",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 7870,
+      "molarMassKgMol": 0.0558,
+      "specificHeatJKgK": 486,
+      "thermalConductivityWMK": 49.8,
+      "meltingPointK": 1765,
+      "boilingPointK": 3130,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 415,
+      "resistivityOhmM": 1.62e-7,
+      "acidCorrosionSensitivity": 0.068,
+      "waterReactive": false,
+      "colorHex": 6582397,
+      "metalness": 0.85,
+      "roughness": 0.38,
+      "textureKey": "steel"
+    },
+    "stainless_steel_316": {
+      "id": "stainless_steel_316",
+      "nameVi": "Thép Không Gỉ Inox 316L",
+      "nameEn": "Stainless Steel 316L",
+      "formula": "Fe-Cr17-Ni12-Mo2",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 8000,
+      "molarMassKgMol": 0.0562,
+      "specificHeatJKgK": 500,
+      "thermalConductivityWMK": 16.3,
+      "meltingPointK": 1673,
+      "boilingPointK": 3090,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 290,
+      "resistivityOhmM": 7.4e-7,
+      "acidCorrosionSensitivity": 0.004,
+      "waterReactive": false,
+      "colorHex": 13358561,
+      "metalness": 0.9,
+      "roughness": 0.24,
+      "textureKey": "steel"
+    },
+    "titanium_gr5": {
+      "id": "titanium_gr5",
+      "nameVi": "Hợp Kim Titan Hàng Không Ti-6Al-4V",
+      "nameEn": "Titanium Grade 5 (Ti-6Al-4V)",
+      "formula": "Ti-6Al-4V",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 4506,
+      "molarMassKgMol": 0.04787,
+      "specificHeatJKgK": 526,
+      "thermalConductivityWMK": 6.7,
+      "meltingPointK": 1933,
+      "boilingPointK": 3560,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 880,
+      "resistivityOhmM": 0.0000017,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 10134450,
+      "metalness": 0.86,
+      "roughness": 0.31,
+      "textureKey": "titanium"
+    },
+    "aluminum_6061": {
+      "id": "aluminum_6061",
+      "nameVi": "Nhôm Hàng Không 6061-T6",
+      "nameEn": "Aluminum 6061-T6",
+      "formula": "Al-Mg-Si",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 2700,
+      "molarMassKgMol": 0.02698,
+      "specificHeatJKgK": 897,
+      "thermalConductivityWMK": 167,
+      "meltingPointK": 925,
+      "boilingPointK": 2743,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 276,
+      "resistivityOhmM": 3.99e-8,
+      "acidCorrosionSensitivity": 0.032,
+      "waterReactive": false,
+      "colorHex": 14213610,
+      "metalness": 0.78,
+      "roughness": 0.28,
+      "textureKey": "aluminum"
+    },
+    "pure_iron": {
+      "id": "pure_iron",
+      "nameVi": "Sắt Nguyên Chất Luyện Kim",
+      "nameEn": "Pure Smelted Iron",
+      "formula": "Fe",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 7874,
+      "molarMassKgMol": 0.055845,
+      "specificHeatJKgK": 449,
+      "thermalConductivityWMK": 80.4,
+      "meltingPointK": 1811,
+      "boilingPointK": 3134,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 170,
+      "resistivityOhmM": 9.71e-8,
+      "acidCorrosionSensitivity": 0.075,
+      "waterReactive": false,
+      "colorHex": 7567746,
+      "metalness": 0.8,
+      "roughness": 0.44,
+      "textureKey": "steel"
+    },
+    "electrolytic_copper": {
+      "id": "electrolytic_copper",
+      "nameVi": "Đồng Điện Phân C11000",
+      "nameEn": "Electrolytic Copper",
+      "formula": "Cu",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 8960,
+      "molarMassKgMol": 0.063546,
+      "specificHeatJKgK": 385,
+      "thermalConductivityWMK": 401,
+      "meltingPointK": 1357.77,
+      "boilingPointK": 2835,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 210,
+      "resistivityOhmM": 1.68e-8,
+      "acidCorrosionSensitivity": 0.012,
+      "waterReactive": false,
+      "colorHex": 14253391,
+      "metalness": 0.88,
+      "roughness": 0.25,
+      "textureKey": "copper"
+    },
+    "carbon_fiber": {
+      "id": "carbon_fiber",
+      "nameVi": "Vật Liệu Composite Sợi Carbon",
+      "nameEn": "Carbon Fiber Composite (CFRP)",
+      "formula": "C-Epoxy",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 1600,
+      "molarMassKgMol": 0.01201,
+      "specificHeatJKgK": 710,
+      "thermalConductivityWMK": 24,
+      "meltingPointK": 950,
+      "boilingPointK": 4000,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 1450,
+      "resistivityOhmM": 0.000015,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 2501688,
+      "metalness": 0.35,
+      "roughness": 0.29,
+      "textureKey": "carbon_fiber"
+    },
+    "hdpe_polymer": {
+      "id": "hdpe_polymer",
+      "nameVi": "Nhựa Kỹ Thuật Kháng Axit HDPE",
+      "nameEn": "Industrial Polymer (HDPE)",
+      "formula": "(C₂H₄)ₙ",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 960,
+      "molarMassKgMol": 0.02805,
+      "specificHeatJKgK": 1900,
+      "thermalConductivityWMK": 0.48,
+      "meltingPointK": 408,
+      "boilingPointK": 680,
+      "autoignitionTempK": 623,
+      "combustionEnthalpyJKg": 42600000,
+      "yieldStrengthMPa": 32,
+      "resistivityOhmM": 1000000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 14870768,
+      "metalness": 0.05,
+      "roughness": 0.42,
+      "textureKey": "polymer"
+    },
+    "borosilicate_glass": {
+      "id": "borosilicate_glass",
+      "nameVi": "Thủy Tinh Chịu Nhiệt Borosilicate",
+      "nameEn": "Borosilicate Lab Glass",
+      "formula": "SiO₂-B₂O₃",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 2230,
+      "molarMassKgMol": 0.062,
+      "specificHeatJKgK": 830,
+      "thermalConductivityWMK": 1.14,
+      "meltingPointK": 1093,
+      "boilingPointK": 2500,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 68,
+      "resistivityOhmM": 10000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 12248829,
+      "metalness": 0.1,
+      "roughness": 0.08,
+      "opacity": 0.58,
+      "textureKey": "polymer"
+    },
+    "reinforced_concrete": {
+      "id": "reinforced_concrete",
+      "nameVi": "Bê Tông Cốt Thép Công Nghiệp",
+      "nameEn": "Reinforced Concrete",
+      "formula": "CaSiO₃·H₂O",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 2400,
+      "molarMassKgMol": 0.116,
+      "specificHeatJKgK": 880,
+      "thermalConductivityWMK": 1.7,
+      "meltingPointK": 1520,
+      "boilingPointK": 2800,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 45,
+      "resistivityOhmM": 100000,
+      "acidCorrosionSensitivity": 0.055,
+      "waterReactive": false,
+      "colorHex": 9738398,
+      "metalness": 0.04,
+      "roughness": 0.92,
+      "textureKey": "concrete"
+    },
+    "oak_wood": {
+      "id": "oak_wood",
+      "nameVi": "Gỗ Sồi Kết Cấu (Nổi Trên Nước)",
+      "nameEn": "Structural Oak Wood",
+      "formula": "C₆H₁₀O₅",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 600,
+      "molarMassKgMol": 0.162,
+      "specificHeatJKgK": 1700,
+      "thermalConductivityWMK": 0.17,
+      "meltingPointK": 580,
+      "boilingPointK": 700,
+      "autoignitionTempK": 573,
+      "combustionEnthalpyJKg": 18500000,
+      "yieldStrengthMPa": 55,
+      "resistivityOhmM": 1000000000000,
+      "acidCorrosionSensitivity": 0.09,
+      "waterReactive": false,
+      "colorHex": 10120002,
+      "metalness": 0.02,
+      "roughness": 0.82,
+      "textureKey": "wood"
+    },
+    "lithium_metal": {
+      "id": "lithium_metal",
+      "nameVi": "Kim Loại Lithium Tinh Khiết (Kỵ Nước!)",
+      "nameEn": "Pure Lithium Metal (Water-Reactive!)",
+      "formula": "Li",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 534,
+      "molarMassKgMol": 0.00694,
+      "specificHeatJKgK": 3582,
+      "thermalConductivityWMK": 84.8,
+      "meltingPointK": 453.65,
+      "boilingPointK": 1603,
+      "autoignitionTempK": 452,
+      "combustionEnthalpyJKg": 43000000,
+      "yieldStrengthMPa": 15,
+      "resistivityOhmM": 9.28e-8,
+      "acidCorrosionSensitivity": 0.25,
+      "waterReactive": true,
+      "colorHex": 12891645,
+      "metalness": 0.72,
+      "roughness": 0.35,
+      "textureKey": "aluminum"
+    },
+    "silicon_wafer": {
+      "id": "silicon_wafer",
+      "nameVi": "Đế Bán Dẫn Tinh Thể Silic",
+      "nameEn": "Monocrystalline Silicon Wafer",
+      "formula": "Si (99.9999%)",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 2329,
+      "molarMassKgMol": 0.028085,
+      "specificHeatJKgK": 700,
+      "thermalConductivityWMK": 149,
+      "meltingPointK": 1687,
+      "boilingPointK": 3538,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 165,
+      "resistivityOhmM": 2300,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 5204120,
+      "metalness": 0.92,
+      "roughness": 0.12,
+      "textureKey": "silicon"
+    },
+    "battery_cell_pack": {
+      "id": "battery_cell_pack",
+      "nameVi": "Khối Tổ Hợp Pin Li-Ion Mật Độ Cao",
+      "nameEn": "High-Density Li-Ion Cell Module",
+      "formula": "LiCoO₂-Graphite",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 2150,
+      "molarMassKgMol": 0.09787,
+      "specificHeatJKgK": 960,
+      "thermalConductivityWMK": 3.5,
+      "meltingPointK": 493,
+      "boilingPointK": 1200,
+      "autoignitionTempK": 483,
+      "combustionEnthalpyJKg": 12000000,
+      "yieldStrengthMPa": 95,
+      "resistivityOhmM": 0.0001,
+      "acidCorrosionSensitivity": 0.08,
+      "waterReactive": true,
+      "colorHex": 1096065,
+      "metalness": 0.5,
+      "roughness": 0.4,
+      "textureKey": "aluminum"
+    },
+    "iron_ore": {
+      "id": "iron_ore",
+      "nameVi": "Quặng Sắt Hematit",
+      "nameEn": "Iron Ore (Hematite)",
+      "formula": "Fe₂O₃",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 5240,
+      "molarMassKgMol": 0.15969,
+      "specificHeatJKgK": 650,
+      "thermalConductivityWMK": 6.4,
+      "meltingPointK": 1838,
+      "boilingPointK": 3000,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 40,
+      "resistivityOhmM": 10000,
+      "acidCorrosionSensitivity": 0.01,
+      "waterReactive": false,
+      "colorHex": 11027243,
+      "metalness": 0.3,
+      "roughness": 0.85,
+      "textureKey": "concrete"
+    },
+    "bauxite": {
+      "id": "bauxite",
+      "nameVi": "Quặng Nhôm Bô-xít (Alumina)",
+      "nameEn": "Bauxite (Alumina Ore)",
+      "formula": "Al₂O₃",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 3950,
+      "molarMassKgMol": 0.10196,
+      "specificHeatJKgK": 775,
+      "thermalConductivityWMK": 30,
+      "meltingPointK": 2345,
+      "boilingPointK": 3250,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 50,
+      "resistivityOhmM": 1000000000000,
+      "acidCorrosionSensitivity": 0.005,
+      "waterReactive": false,
+      "colorHex": 14251842,
+      "metalness": 0.2,
+      "roughness": 0.82,
+      "textureKey": "concrete"
+    },
+    "copper_ore": {
+      "id": "copper_ore",
+      "nameVi": "Quặng Đồng Chalcopyrit",
+      "nameEn": "Chalcopyrite Copper Ore",
+      "formula": "CuFeS₂",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 4200,
+      "molarMassKgMol": 0.1835,
+      "specificHeatJKgK": 540,
+      "thermalConductivityWMK": 8.2,
+      "meltingPointK": 1223,
+      "boilingPointK": 2600,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 35,
+      "resistivityOhmM": 0.01,
+      "acidCorrosionSensitivity": 0.02,
+      "waterReactive": false,
+      "colorHex": 3057790,
+      "metalness": 0.45,
+      "roughness": 0.72,
+      "textureKey": "concrete"
+    },
+    "rutile_ore": {
+      "id": "rutile_ore",
+      "nameVi": "Quặng Titan Rutile",
+      "nameEn": "Rutile Titanium Ore",
+      "formula": "TiO₂",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 4230,
+      "molarMassKgMol": 0.07987,
+      "specificHeatJKgK": 683,
+      "thermalConductivityWMK": 11.7,
+      "meltingPointK": 2116,
+      "boilingPointK": 3245,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 60,
+      "resistivityOhmM": 10000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 8161958,
+      "metalness": 0.35,
+      "roughness": 0.7,
+      "textureKey": "concrete"
+    },
+    "coal": {
+      "id": "coal",
+      "nameVi": "Than Đá / Than Cốc Luyện Kim",
+      "nameEn": "Coal / Metallurgical Coke",
+      "formula": "C",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 1350,
+      "molarMassKgMol": 0.012011,
+      "specificHeatJKgK": 1260,
+      "thermalConductivityWMK": 0.35,
+      "meltingPointK": 3823,
+      "boilingPointK": 4300,
+      "autoignitionTempK": 723,
+      "combustionEnthalpyJKg": 31000000,
+      "yieldStrengthMPa": 20,
+      "resistivityOhmM": 0.003,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 2237998,
+      "metalness": 0.1,
+      "roughness": 0.9,
+      "textureKey": "concrete"
+    },
+    "limestone": {
+      "id": "limestone",
+      "nameVi": "Đá Vôi Trợ Dung",
+      "nameEn": "Limestone Flux",
+      "formula": "CaCO₃",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 2710,
+      "molarMassKgMol": 0.10009,
+      "specificHeatJKgK": 834,
+      "thermalConductivityWMK": 1.3,
+      "meltingPointK": 1171,
+      "boilingPointK": 2000,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 42,
+      "resistivityOhmM": 1000000000,
+      "acidCorrosionSensitivity": 0.15,
+      "waterReactive": false,
+      "colorHex": 14078921,
+      "metalness": 0.05,
+      "roughness": 0.88,
+      "textureKey": "concrete"
+    },
+    "quicklime": {
+      "id": "quicklime",
+      "nameVi": "Vôi Sống Nung (Canxi Oxit)",
+      "nameEn": "Quicklime (Calcium Oxide)",
+      "formula": "CaO",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 3340,
+      "molarMassKgMol": 0.05608,
+      "specificHeatJKgK": 750,
+      "thermalConductivityWMK": 1.8,
+      "meltingPointK": 2845,
+      "boilingPointK": 3123,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 30,
+      "resistivityOhmM": 1000000000,
+      "acidCorrosionSensitivity": 0.2,
+      "waterReactive": false,
+      "colorHex": 15857145,
+      "metalness": 0.02,
+      "roughness": 0.9,
+      "textureKey": "concrete"
+    },
+    "quartz": {
+      "id": "quartz",
+      "nameVi": "Thạch Anh Silic Tinh Khiết",
+      "nameEn": "Quartz Silica",
+      "formula": "SiO₂",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 2650,
+      "molarMassKgMol": 0.06008,
+      "specificHeatJKgK": 730,
+      "thermalConductivityWMK": 3,
+      "meltingPointK": 1986,
+      "boilingPointK": 3223,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 55,
+      "resistivityOhmM": 100000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 14742270,
+      "metalness": 0.12,
+      "roughness": 0.2,
+      "textureKey": "polymer"
+    },
+    "sulfur": {
+      "id": "sulfur",
+      "nameVi": "Lưu Huỳnh Nguyên Tố",
+      "nameEn": "Elemental Sulfur",
+      "formula": "S",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 2070,
+      "molarMassKgMol": 0.03206,
+      "specificHeatJKgK": 710,
+      "thermalConductivityWMK": 0.27,
+      "meltingPointK": 388.36,
+      "boilingPointK": 717.75,
+      "autoignitionTempK": 505,
+      "combustionEnthalpyJKg": 9260000,
+      "yieldStrengthMPa": 12,
+      "resistivityOhmM": 1000000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 15381256,
+      "metalness": 0.05,
+      "roughness": 0.75,
+      "textureKey": "concrete"
+    },
+    "lithium_brine": {
+      "id": "lithium_brine",
+      "nameVi": "Muối Khoáng Lithium Clorua",
+      "nameEn": "Lithium Chloride Brine",
+      "formula": "LiCl",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 1240,
+      "molarMassKgMol": 0.04239,
+      "specificHeatJKgK": 2850,
+      "thermalConductivityWMK": 0.58,
+      "meltingPointK": 255,
+      "boilingPointK": 385,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 0.15,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 12616956,
+      "metalness": 0,
+      "roughness": 0.15,
+      "textureKey": "polymer"
+    },
+    "slag": {
+      "id": "slag",
+      "nameVi": "Xỉ Lò Cao (Nguyên Liệu Xi Măng)",
+      "nameEn": "Silicate Slag",
+      "formula": "CaSiO₃",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 2900,
+      "molarMassKgMol": 0.11616,
+      "specificHeatJKgK": 820,
+      "thermalConductivityWMK": 1.4,
+      "meltingPointK": 1813,
+      "boilingPointK": 3000,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 28,
+      "resistivityOhmM": 100000000,
+      "acidCorrosionSensitivity": 0.03,
+      "waterReactive": false,
+      "colorHex": 5722958,
+      "metalness": 0.1,
+      "roughness": 0.92,
+      "textureKey": "concrete"
+    },
+    "water": {
+      "id": "water",
+      "nameVi": "Nước Làm Mát / Nước Tinh Khiết",
+      "nameEn": "Water / Coolant",
+      "formula": "H₂O",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 998,
+      "molarMassKgMol": 0.018015,
+      "specificHeatJKgK": 4184,
+      "thermalConductivityWMK": 0.6,
+      "meltingPointK": 273.15,
+      "boilingPointK": 373.15,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 18.2,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 959977,
+      "metalness": 0,
+      "roughness": 0.1,
+      "textureKey": "polymer"
+    },
+    "steam": {
+      "id": "steam",
+      "nameVi": "Hơi Nước Quá Nhiệt Cao Áp",
+      "nameEn": "Superheated Steam",
+      "formula": "H₂O(g)",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 0.6,
+      "molarMassKgMol": 0.018015,
+      "specificHeatJKgK": 2080,
+      "thermalConductivityWMK": 0.03,
+      "meltingPointK": 273.15,
+      "boilingPointK": 373.15,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 14870768,
+      "metalness": 0,
+      "roughness": 0.5,
+      "textureKey": "polymer"
+    },
+    "crude_oil": {
+      "id": "crude_oil",
+      "nameVi": "Dầu Thô Khai Thác",
+      "nameEn": "Crude Petroleum Oil",
+      "formula": "CₙH₂ₙ₊₂",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 870,
+      "molarMassKgMol": 0.21,
+      "specificHeatJKgK": 2000,
+      "thermalConductivityWMK": 0.13,
+      "meltingPointK": 243,
+      "boilingPointK": 590,
+      "autoignitionTempK": 583,
+      "combustionEnthalpyJKg": 42800000,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 100000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 1841431,
+      "metalness": 0.05,
+      "roughness": 0.2,
+      "textureKey": "polymer"
+    },
+    "bitumen": {
+      "id": "bitumen",
+      "nameVi": "Dầu Nặng / Nhựa Đường Bitum",
+      "nameEn": "Heavy Oil / Bitumen",
+      "formula": "C₂₄H₅₀",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 1030,
+      "molarMassKgMol": 0.338,
+      "specificHeatJKgK": 1850,
+      "thermalConductivityWMK": 0.16,
+      "meltingPointK": 320,
+      "boilingPointK": 680,
+      "autoignitionTempK": 640,
+      "combustionEnthalpyJKg": 40200000,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 2696484,
+      "metalness": 0.04,
+      "roughness": 0.45,
+      "textureKey": "polymer"
+    },
+    "diesel": {
+      "id": "diesel",
+      "nameVi": "Nhiên Liệu Dầu Diesel",
+      "nameEn": "Diesel Fuel",
+      "formula": "C₁₂H₂₃",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 832,
+      "molarMassKgMol": 0.1673,
+      "specificHeatJKgK": 2050,
+      "thermalConductivityWMK": 0.13,
+      "meltingPointK": 243,
+      "boilingPointK": 533,
+      "autoignitionTempK": 483,
+      "combustionEnthalpyJKg": 45600000,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 100000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 14251782,
+      "metalness": 0,
+      "roughness": 0.15,
+      "textureKey": "polymer"
+    },
+    "gasoline": {
+      "id": "gasoline",
+      "nameVi": "Xăng Công Nghiệp Octane Cao",
+      "nameEn": "High-Octane Gasoline",
+      "formula": "C₈H₁₈",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 745,
+      "molarMassKgMol": 0.11423,
+      "specificHeatJKgK": 2220,
+      "thermalConductivityWMK": 0.12,
+      "meltingPointK": 216,
+      "boilingPointK": 398,
+      "autoignitionTempK": 553,
+      "combustionEnthalpyJKg": 46400000,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 16096779,
+      "metalness": 0,
+      "roughness": 0.12,
+      "textureKey": "polymer"
+    },
+    "naphtha": {
+      "id": "naphtha",
+      "nameVi": "Phân Đoạn Hóa Dầu Naphtha",
+      "nameEn": "Petrochemical Naphtha",
+      "formula": "C₆H₁₄",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 665,
+      "molarMassKgMol": 0.08618,
+      "specificHeatJKgK": 2260,
+      "thermalConductivityWMK": 0.12,
+      "meltingPointK": 178,
+      "boilingPointK": 342,
+      "autoignitionTempK": 498,
+      "combustionEnthalpyJKg": 44900000,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 16638023,
+      "metalness": 0,
+      "roughness": 0.12,
+      "textureKey": "polymer"
+    },
+    "liquid_hydrogen": {
+      "id": "liquid_hydrogen",
+      "nameVi": "Nhiên Liệu Tên Lửa Hydro (H₂ / LH₂)",
+      "nameEn": "Hydrogen Fuel (H₂ / LH₂)",
+      "formula": "H₂",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 70.85,
+      "molarMassKgMol": 0.002016,
+      "specificHeatJKgK": 14304,
+      "thermalConductivityWMK": 0.18,
+      "meltingPointK": 14.01,
+      "boilingPointK": 20.28,
+      "autoignitionTempK": 773,
+      "combustionEnthalpyJKg": 120000000,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 3718648,
+      "metalness": 0,
+      "roughness": 0.2,
+      "textureKey": "polymer"
+    },
+    "liquid_oxygen": {
+      "id": "liquid_oxygen",
+      "nameVi": "Chất Oxy Hóa Tinh Khiết (O₂ / LOX)",
+      "nameEn": "Pure Oxygen (O₂ / LOX)",
+      "formula": "O₂",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 1141,
+      "molarMassKgMol": 0.031998,
+      "specificHeatJKgK": 918,
+      "thermalConductivityWMK": 0.026,
+      "meltingPointK": 54.36,
+      "boilingPointK": 90.2,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 6333946,
+      "metalness": 0,
+      "roughness": 0.2,
+      "textureKey": "polymer"
+    },
+    "methane": {
+      "id": "methane",
+      "nameVi": "Khí Tự Nhiên Metan",
+      "nameEn": "Methane Natural Gas",
+      "formula": "CH₄",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 0.657,
+      "molarMassKgMol": 0.01604,
+      "specificHeatJKgK": 2220,
+      "thermalConductivityWMK": 0.034,
+      "meltingPointK": 90.7,
+      "boilingPointK": 111.65,
+      "autoignitionTempK": 810,
+      "combustionEnthalpyJKg": 50000000,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 3462041,
+      "metalness": 0,
+      "roughness": 0.2,
+      "textureKey": "polymer"
+    },
+    "carbon_monoxide": {
+      "id": "carbon_monoxide",
+      "nameVi": "Khí Khử Luyện Kim Cacbon Monoxit",
+      "nameEn": "Carbon Monoxide Reductant",
+      "formula": "CO",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 1.14,
+      "molarMassKgMol": 0.02801,
+      "specificHeatJKgK": 1040,
+      "thermalConductivityWMK": 0.025,
+      "meltingPointK": 68.15,
+      "boilingPointK": 81.65,
+      "autoignitionTempK": 882,
+      "combustionEnthalpyJKg": 10100000,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 9741240,
+      "metalness": 0,
+      "roughness": 0.3,
+      "textureKey": "polymer"
+    },
+    "carbon_dioxide": {
+      "id": "carbon_dioxide",
+      "nameVi": "Khí Cacbon Đioxit",
+      "nameEn": "Carbon Dioxide",
+      "formula": "CO₂",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 1.98,
+      "molarMassKgMol": 0.04401,
+      "specificHeatJKgK": 844,
+      "thermalConductivityWMK": 0.016,
+      "meltingPointK": 194.65,
+      "boilingPointK": 216.55,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 6583435,
+      "metalness": 0,
+      "roughness": 0.4,
+      "textureKey": "polymer"
+    },
+    "sulfur_dioxide": {
+      "id": "sulfur_dioxide",
+      "nameVi": "Khí Lưu Huỳnh Đioxit",
+      "nameEn": "Sulfur Dioxide",
+      "formula": "SO₂",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 2.62,
+      "molarMassKgMol": 0.06406,
+      "specificHeatJKgK": 640,
+      "thermalConductivityWMK": 0.009,
+      "meltingPointK": 201,
+      "boilingPointK": 263,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000000,
+      "acidCorrosionSensitivity": 0.01,
+      "waterReactive": false,
+      "colorHex": 16436245,
+      "metalness": 0,
+      "roughness": 0.4,
+      "textureKey": "polymer"
+    },
+    "sulfur_trioxide": {
+      "id": "sulfur_trioxide",
+      "nameVi": "Khí Lưu Huỳnh Trioxit",
+      "nameEn": "Sulfur Trioxide",
+      "formula": "SO₃",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 1.92,
+      "molarMassKgMol": 0.08006,
+      "specificHeatJKgK": 635,
+      "thermalConductivityWMK": 0.01,
+      "meltingPointK": 290,
+      "boilingPointK": 318,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000000,
+      "acidCorrosionSensitivity": 0.05,
+      "waterReactive": true,
+      "colorHex": 16638023,
+      "metalness": 0,
+      "roughness": 0.4,
+      "textureKey": "polymer"
+    },
+    "sulfuric_acid": {
+      "id": "sulfuric_acid",
+      "nameVi": "Axit Sunfuric Đặc 98% (Ăn Mòn Thép!)",
+      "nameEn": "Concentrated Sulfuric Acid (Corrosive!)",
+      "formula": "H₂SO₄",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 1830,
+      "molarMassKgMol": 0.098079,
+      "specificHeatJKgK": 1340,
+      "thermalConductivityWMK": 0.36,
+      "meltingPointK": 283.46,
+      "boilingPointK": 610,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 0.09,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 10741301,
+      "metalness": 0,
+      "roughness": 0.14,
+      "textureKey": "polymer"
+    },
+    "chlorine": {
+      "id": "chlorine",
+      "nameVi": "Khí Clo Công Nghiệp",
+      "nameEn": "Chlorine Gas",
+      "formula": "Cl₂",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 3.2,
+      "molarMassKgMol": 0.0709,
+      "specificHeatJKgK": 480,
+      "thermalConductivityWMK": 0.0089,
+      "meltingPointK": 171.6,
+      "boilingPointK": 239.11,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000000,
+      "acidCorrosionSensitivity": 0.025,
+      "waterReactive": false,
+      "colorHex": 12513892,
+      "metalness": 0,
+      "roughness": 0.3,
+      "textureKey": "polymer"
+    },
+    "uranium_fuel": {
+      "id": "uranium_fuel",
+      "nameVi": "Nhiên Liệu Hạt Nhân Uranium Dioxit (UO₂)",
+      "nameEn": "Uranium Dioxide Nuclear Fuel (UO₂)",
+      "formula": "UO₂",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 10970,
+      "molarMassKgMol": 0.27003,
+      "specificHeatJKgK": 236,
+      "thermalConductivityWMK": 4.5,
+      "meltingPointK": 3138,
+      "boilingPointK": 3815,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 180,
+      "resistivityOhmM": 0.1,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 2278750,
+      "metalness": 0.3,
+      "roughness": 0.7,
+      "textureKey": "titanium"
+    },
+    "thorium_salt": {
+      "id": "thorium_salt",
+      "nameVi": "Muối Nóng Chảy Thorium Florua (ThF₄-LiF)",
+      "nameEn": "Thorium Molten Salt Fuel (ThF₄-LiF)",
+      "formula": "ThF₄-LiF",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 4250,
+      "molarMassKgMol": 0.308,
+      "specificHeatJKgK": 1000,
+      "thermalConductivityWMK": 1.1,
+      "meltingPointK": 838,
+      "boilingPointK": 1680,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 40,
+      "resistivityOhmM": 0.005,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 1096065,
+      "metalness": 0.2,
+      "roughness": 0.5,
+      "textureKey": "concrete"
+    },
+    "heavy_water": {
+      "id": "heavy_water",
+      "nameVi": "Nước Nặng Điều Tiết Neutron (D₂O)",
+      "nameEn": "Heavy Water Moderator (D₂O)",
+      "formula": "D₂O",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 1105,
+      "molarMassKgMol": 0.02003,
+      "specificHeatJKgK": 4217,
+      "thermalConductivityWMK": 0.59,
+      "meltingPointK": 276.97,
+      "boilingPointK": 374.55,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 440020,
+      "metalness": 0,
+      "roughness": 0.1,
+      "opacity": 0.78,
+      "textureKey": "polymer"
+    }
+  },
+  "reactions": [
+    {
+      "id": "coke_partial_oxidation",
+      "nameVi": "Khí Hóa Than Cốc Sinh Khí Khử CO",
+      "nameEn": "Coke Gasification to CO Reductant",
+      "equationDisplay": "2C + O₂ → 2CO",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace"
+      ],
+      "minTempK": 1123,
+      "electricalDemandKW": 6,
+      "enthalpyDeltaKJ": -221,
+      "inputsKg": {
+        "coal": 0.24
+      },
+      "outputsKg": {
+        "carbon_monoxide": 0.56
+      },
+      "baseRatePerSec": 0.9
+    },
+    {
+      "id": "hematite_co_reduction",
+      "nameVi": "Khử Quặng Sắt Hematit Lò Cao (>1200°C)",
+      "nameEn": "Blast Furnace Hematite Reduction (>1200°C)",
+      "equationDisplay": "Fe₂O₃ + 3CO → 2Fe + 3CO₂",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace"
+      ],
+      "minTempK": 1473.15,
+      "electricalDemandKW": 18,
+      "enthalpyDeltaKJ": -24.8,
+      "inputsKg": {
+        "iron_ore": 1.6,
+        "carbon_monoxide": 0.84
+      },
+      "outputsKg": {
+        "pure_iron": 1.12,
+        "carbon_dioxide": 1.32
+      },
+      "baseRatePerSec": 0.75
+    },
+    {
+      "id": "direct_carbothermic_iron",
+      "nameVi": "Luyện Sắt Trực Tiếp Từ Quặng & Than Cốc",
+      "nameEn": "Direct Carbothermic Iron Smelting",
+      "equationDisplay": "2Fe₂O₃ + 3C → 4Fe + 3CO₂",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace"
+      ],
+      "minTempK": 1480,
+      "electricalDemandKW": 22,
+      "enthalpyDeltaKJ": 467,
+      "inputsKg": {
+        "iron_ore": 1.6,
+        "coal": 0.18
+      },
+      "outputsKg": {
+        "pure_iron": 1.12,
+        "carbon_dioxide": 0.66
+      },
+      "baseRatePerSec": 0.7
+    },
+    {
+      "id": "basic_oxygen_steelmaking",
+      "nameVi": "Luyện Thép Kết Cấu Hợp Kim Fe-C",
+      "nameEn": "Basic Oxygen Structural Steel Alloying",
+      "equationDisplay": "Fe + 0.0025C → Structural Steel (Fe-C)",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace"
+      ],
+      "minTempK": 1550,
+      "electricalDemandKW": 24,
+      "enthalpyDeltaKJ": -85,
+      "inputsKg": {
+        "pure_iron": 1,
+        "coal": 0.03
+      },
+      "outputsKg": {
+        "structural_steel": 1.02
+      },
+      "baseRatePerSec": 0.85
+    },
+    {
+      "id": "high_carbon_steel_alloying",
+      "nameVi": "Tôi Luyện Thép Cacbon Cao 1045",
+      "nameEn": "High-Carbon Tool Steel Tempering",
+      "equationDisplay": "Fe + 0.005C → Carbon Steel 1045",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace"
+      ],
+      "minTempK": 1580,
+      "electricalDemandKW": 25,
+      "enthalpyDeltaKJ": -60,
+      "inputsKg": {
+        "pure_iron": 1,
+        "coal": 0.05
+      },
+      "outputsKg": {
+        "carbon_steel": 1.04
+      },
+      "baseRatePerSec": 0.8
+    },
+    {
+      "id": "stainless_316_melting",
+      "nameVi": "Nấu Hợp Kim Thép Không Gỉ Inox 316L",
+      "nameEn": "Electric Arc Stainless Steel 316L Smelting",
+      "equationDisplay": "Fe + TiO₂/Flux → Stainless Steel 316L",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace"
+      ],
+      "minTempK": 1680,
+      "electricalDemandKW": 28,
+      "enthalpyDeltaKJ": 190,
+      "inputsKg": {
+        "structural_steel": 0.9,
+        "rutile_ore": 0.15
+      },
+      "outputsKg": {
+        "stainless_steel_316": 1
+      },
+      "baseRatePerSec": 0.65
+    },
+    {
+      "id": "limestone_calcination",
+      "nameVi": "Nung Đá Vôi Thành Vôi Sống Trợ Dung",
+      "nameEn": "Limestone Thermal Calcination",
+      "equationDisplay": "CaCO₃ → CaO + CO₂",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace"
+      ],
+      "minTempK": 1173,
+      "electricalDemandKW": 12,
+      "enthalpyDeltaKJ": 178,
+      "inputsKg": {
+        "limestone": 1
+      },
+      "outputsKg": {
+        "quicklime": 0.56,
+        "carbon_dioxide": 0.44
+      },
+      "baseRatePerSec": 0.9
+    },
+    {
+      "id": "flux_slag_concrete_chain",
+      "nameVi": "Tạo Xỉ Silicat & Xi Măng Bê Tông",
+      "nameEn": "Silicate Slag & Concrete Clinker Synthesis",
+      "equationDisplay": "CaO + SiO₂ → CaSiO₃ (Reinforced Concrete)",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace"
+      ],
+      "minTempK": 1350,
+      "electricalDemandKW": 14,
+      "enthalpyDeltaKJ": -89,
+      "inputsKg": {
+        "quicklime": 0.56,
+        "quartz": 0.6
+      },
+      "outputsKg": {
+        "slag": 0.36,
+        "reinforced_concrete": 0.8
+      },
+      "baseRatePerSec": 0.9
+    },
+    {
+      "id": "chalcopyrite_copper_smelting",
+      "nameVi": "Luyện Đồng Từ Quặng Chalcopyrit",
+      "nameEn": "Chalcopyrite Flash Copper Smelting",
+      "equationDisplay": "2CuFeS₂ + 5O₂ → 2Cu + Fe₂O₃ + 4SO₂",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace"
+      ],
+      "minTempK": 1320,
+      "electricalDemandKW": 20,
+      "enthalpyDeltaKJ": -890,
+      "inputsKg": {
+        "copper_ore": 1.84
+      },
+      "outputsKg": {
+        "electrolytic_copper": 0.64,
+        "iron_ore": 0.55,
+        "sulfur_dioxide": 0.65
+      },
+      "baseRatePerSec": 0.75
+    },
+    {
+      "id": "kroll_titanium_reduction",
+      "nameVi": "Luyện Hợp Kim Titan Hàng Không (Quy Trình Kroll)",
+      "nameEn": "Kroll Process Titanium Grade-5 Smelting",
+      "equationDisplay": "TiO₂ + C + Cl₂/Al → Ti-6Al-4V + CO₂",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace"
+      ],
+      "minTempK": 1520,
+      "electricalDemandKW": 28,
+      "enthalpyDeltaKJ": 310,
+      "inputsKg": {
+        "rutile_ore": 0.8,
+        "coal": 0.15,
+        "aluminum_6061": 0.08
+      },
+      "outputsKg": {
+        "titanium_gr5": 0.52,
+        "carbon_dioxide": 0.44
+      },
+      "baseRatePerSec": 0.55
+    },
+    {
+      "id": "water_electrolysis",
+      "nameVi": "Điện Phân Nước Tách Hydro & Oxy Tên Lửa",
+      "nameEn": "PEM Water Electrolysis (Rocket Hydrolox)",
+      "equationDisplay": "2H₂O + Điện Năng → 2H₂ + O₂",
+      "category": "electrolysis",
+      "machineTypes": [
+        "electrolyzer"
+      ],
+      "minTempK": 285,
+      "electricalDemandKW": 30,
+      "enthalpyDeltaKJ": 572,
+      "inputsKg": {
+        "water": 0.9
+      },
+      "outputsKg": {
+        "liquid_hydrogen": 0.1,
+        "liquid_oxygen": 0.8
+      },
+      "baseRatePerSec": 0.85
+    },
+    {
+      "id": "hall_heroult_aluminum",
+      "nameVi": "Điện Phân Nóng Chảy Bô-xít Hall-Héroult",
+      "nameEn": "Hall-Héroult Aluminum Electrolysis",
+      "equationDisplay": "2Al₂O₃ + 3C + Điện → 4Al + 3CO₂",
+      "category": "electrolysis",
+      "machineTypes": [
+        "electrolyzer"
+      ],
+      "minTempK": 1233,
+      "electricalDemandKW": 32,
+      "enthalpyDeltaKJ": 2190,
+      "inputsKg": {
+        "bauxite": 1.02,
+        "coal": 0.18
+      },
+      "outputsKg": {
+        "aluminum_6061": 0.54,
+        "carbon_dioxide": 0.66
+      },
+      "baseRatePerSec": 0.7
+    },
+    {
+      "id": "molten_licl_electrolysis",
+      "nameVi": "Điện Phân Muối Nóng Chảy Tách Kim Loại Lithium",
+      "nameEn": "Molten Salt LiCl Electrolysis",
+      "equationDisplay": "2LiCl + Điện → 2Li + Cl₂",
+      "category": "electrolysis",
+      "machineTypes": [
+        "electrolyzer"
+      ],
+      "minTempK": 685,
+      "electricalDemandKW": 26,
+      "enthalpyDeltaKJ": 816,
+      "inputsKg": {
+        "lithium_brine": 0.85
+      },
+      "outputsKg": {
+        "lithium_metal": 0.14,
+        "chlorine": 0.71
+      },
+      "baseRatePerSec": 0.75
+    },
+    {
+      "id": "chlor_alkali_brine_split",
+      "nameVi": "Điện Phân Màng Ngăn Nước Muối Công Nghiệp",
+      "nameEn": "Chlor-Alkali Brine Membrane Electrolysis",
+      "equationDisplay": "2LiCl + 2H₂O → H₂ + Cl₂ + 2LiOH",
+      "category": "electrolysis",
+      "machineTypes": [
+        "electrolyzer"
+      ],
+      "minTempK": 330,
+      "electricalDemandKW": 22,
+      "enthalpyDeltaKJ": 440,
+      "inputsKg": {
+        "lithium_brine": 0.6,
+        "water": 0.3
+      },
+      "outputsKg": {
+        "liquid_hydrogen": 0.04,
+        "chlorine": 0.5,
+        "lithium_metal": 0.08
+      },
+      "baseRatePerSec": 0.8
+    },
+    {
+      "id": "copper_electrorefining",
+      "nameVi": "Tinh Luyện Đồng Điện Phân Siêu Dẫn 99.99%",
+      "nameEn": "Electrolytic Copper Cathode Refining",
+      "equationDisplay": "Cu(thô) + H₂SO₄(xt) + Điện → Cu(99.99%)",
+      "category": "electrolysis",
+      "machineTypes": [
+        "electrolyzer"
+      ],
+      "minTempK": 325,
+      "electricalDemandKW": 16,
+      "enthalpyDeltaKJ": 45,
+      "inputsKg": {
+        "copper_ore": 0.9,
+        "sulfuric_acid": 0.08
+      },
+      "outputsKg": {
+        "electrolytic_copper": 0.58,
+        "slag": 0.32
+      },
+      "baseRatePerSec": 0.85
+    },
+    {
+      "id": "fractional_crude_distillation",
+      "nameVi": "Chưng Cất Phân Đoạn Dầu Thô Theo Tầng Nhiệt",
+      "nameEn": "Fractional Crude Oil Distillation",
+      "equationDisplay": "Crude Oil + ΔT → Bitumen + Diesel + Gasoline + Naphtha",
+      "category": "petrochemical",
+      "machineTypes": [
+        "distillation_tower"
+      ],
+      "minTempK": 623,
+      "electricalDemandKW": 20,
+      "enthalpyDeltaKJ": 340,
+      "inputsKg": {
+        "crude_oil": 1
+      },
+      "outputsKg": {
+        "bitumen": 0.16,
+        "diesel": 0.28,
+        "gasoline": 0.36,
+        "naphtha": 0.2
+      },
+      "baseRatePerSec": 0.95
+    },
+    {
+      "id": "catalytic_heavy_oil_cracking",
+      "nameVi": "Cracking Xúc Tác Dầu Nặng Bitum Thành Xăng & Diesel",
+      "nameEn": "Fluid Catalytic Cracking (Bitumen → Gasoline)",
+      "equationDisplay": "C₂₄H₅₀ → C₁₂H₂₃ (Diesel) + C₈H₁₈ (Gasoline) + CH₄",
+      "category": "petrochemical",
+      "machineTypes": [
+        "chemical_reactor",
+        "distillation_tower"
+      ],
+      "minTempK": 760,
+      "electricalDemandKW": 18,
+      "enthalpyDeltaKJ": 210,
+      "inputsKg": {
+        "bitumen": 1
+      },
+      "outputsKg": {
+        "diesel": 0.42,
+        "gasoline": 0.44,
+        "methane": 0.14
+      },
+      "baseRatePerSec": 0.75
+    },
+    {
+      "id": "naphtha_hdpe_polymerization",
+      "nameVi": "Trùng Hợp Naphtha Thành Nhựa Kỹ Thuật Kháng Axit HDPE",
+      "nameEn": "Ziegler-Natta HDPE Polymerization",
+      "equationDisplay": "n C₆H₁₄ (Naphtha) → (C₂H₄)ₙ HDPE + H₂",
+      "category": "petrochemical",
+      "machineTypes": [
+        "polymerizer"
+      ],
+      "minTempK": 430,
+      "electricalDemandKW": 15,
+      "enthalpyDeltaKJ": -108,
+      "inputsKg": {
+        "naphtha": 0.8
+      },
+      "outputsKg": {
+        "hdpe_polymer": 0.74,
+        "liquid_hydrogen": 0.06
+      },
+      "baseRatePerSec": 0.85
+    },
+    {
+      "id": "carbon_fiber_graphitization",
+      "nameVi": "Nhiệt Phân Cao Nhiệt Sợi Carbon Composite (CFRP)",
+      "nameEn": "PAN Pyrolysis & Carbon Fiber Graphitization",
+      "equationDisplay": "HDPE/Naphtha + 1100°C → Carbon Fiber Composite + CH₄",
+      "category": "petrochemical",
+      "machineTypes": [
+        "polymerizer"
+      ],
+      "minTempK": 980,
+      "electricalDemandKW": 24,
+      "enthalpyDeltaKJ": 290,
+      "inputsKg": {
+        "hdpe_polymer": 0.6,
+        "naphtha": 0.3
+      },
+      "outputsKg": {
+        "carbon_fiber": 0.72,
+        "methane": 0.18
+      },
+      "baseRatePerSec": 0.65
+    },
+    {
+      "id": "steam_methane_reforming",
+      "nameVi": "Reforming Khí Metan Bằng Hơi Nước Sinh Hydro",
+      "nameEn": "Steam Methane Reforming (SMR)",
+      "equationDisplay": "CH₄ + H₂O(g) → CO + 3H₂",
+      "category": "petrochemical",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 973,
+      "electricalDemandKW": 15,
+      "enthalpyDeltaKJ": 206,
+      "inputsKg": {
+        "methane": 0.32,
+        "steam": 0.36
+      },
+      "outputsKg": {
+        "carbon_monoxide": 0.56,
+        "liquid_hydrogen": 0.12
+      },
+      "baseRatePerSec": 0.8
+    },
+    {
+      "id": "water_boiler_steam_gen",
+      "nameVi": "Đun Sôi Nước Áp Suất Cao Sinh Hơi Nước Quá Nhiệt",
+      "nameEn": "Superheated Steam Boiler Vaporization",
+      "equationDisplay": "H₂O(l) + Nhiệt → H₂O(g) Superheated Steam",
+      "category": "petrochemical",
+      "machineTypes": [
+        "chemical_reactor",
+        "distillation_tower"
+      ],
+      "minTempK": 395,
+      "electricalDemandKW": 12,
+      "enthalpyDeltaKJ": 2257,
+      "inputsKg": {
+        "water": 1
+      },
+      "outputsKg": {
+        "steam": 1
+      },
+      "baseRatePerSec": 1.1
+    },
+    {
+      "id": "sulfur_oxidation_so2",
+      "nameVi": "Đốt Lưu Huỳnh Sinh Khí SO₂ (Giai Đoạn 1 Axit)",
+      "nameEn": "Sulfur Roasting to SO₂ (Contact Step 1)",
+      "equationDisplay": "S + O₂ → SO₂",
+      "category": "acid_synthesis",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 520,
+      "electricalDemandKW": 8,
+      "enthalpyDeltaKJ": -297,
+      "inputsKg": {
+        "sulfur": 0.5
+      },
+      "outputsKg": {
+        "sulfur_dioxide": 1
+      },
+      "baseRatePerSec": 0.95
+    },
+    {
+      "id": "contact_so2_to_so3",
+      "nameVi": "Oxy Hóa Xúc Tác V₂O₅ Sinh SO₃ (Giai Đoạn 2)",
+      "nameEn": "Vanadium Catalytic SO₃ Oxidation (Contact Step 2)",
+      "equationDisplay": "2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450°C)",
+      "category": "acid_synthesis",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 700,
+      "electricalDemandKW": 11,
+      "enthalpyDeltaKJ": -198,
+      "inputsKg": {
+        "sulfur_dioxide": 0.8
+      },
+      "outputsKg": {
+        "sulfur_trioxide": 1
+      },
+      "baseRatePerSec": 0.9
+    },
+    {
+      "id": "sulfuric_acid_hydration",
+      "nameVi": "Hấp Thụ SO₃ Thành Axit Sunfuric Đặc H₂SO₄ 98%",
+      "nameEn": "Concentrated Sulfuric Acid Synthesis",
+      "equationDisplay": "SO₃ + H₂O → H₂SO₄",
+      "category": "acid_synthesis",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 340,
+      "electricalDemandKW": 9,
+      "enthalpyDeltaKJ": -130,
+      "inputsKg": {
+        "sulfur_trioxide": 0.8,
+        "water": 0.18
+      },
+      "outputsKg": {
+        "sulfuric_acid": 0.98
+      },
+      "baseRatePerSec": 0.95
+    },
+    {
+      "id": "quartz_silicon_wafer_chain",
+      "nameVi": "Khử Thạch Anh & Kéo Tinh Thể Wafer Bán Dẫn Silic",
+      "nameEn": "Czochralski Monocrystalline Silicon Wafer Growth",
+      "equationDisplay": "SiO₂ + 2C → Si (99.9999% Wafer) + 2CO",
+      "category": "semiconductor_battery",
+      "machineTypes": [
+        "blast_furnace",
+        "fabricator"
+      ],
+      "minTempK": 1690,
+      "electricalDemandKW": 26,
+      "enthalpyDeltaKJ": 689,
+      "inputsKg": {
+        "quartz": 0.9,
+        "coal": 0.36
+      },
+      "outputsKg": {
+        "silicon_wafer": 0.42,
+        "carbon_monoxide": 0.84
+      },
+      "baseRatePerSec": 0.65
+    },
+    {
+      "id": "borosilicate_glass_melting",
+      "nameVi": "Nấu Thủy Tinh Kỹ Thuật Borosilicate Kháng Axit",
+      "nameEn": "Borosilicate Acid-Proof Glass Fusion",
+      "equationDisplay": "SiO₂ + CaO → Borosilicate Lab Glass",
+      "category": "semiconductor_battery",
+      "machineTypes": [
+        "blast_furnace",
+        "fabricator"
+      ],
+      "minTempK": 1380,
+      "electricalDemandKW": 18,
+      "enthalpyDeltaKJ": 150,
+      "inputsKg": {
+        "quartz": 0.8,
+        "quicklime": 0.2
+      },
+      "outputsKg": {
+        "borosilicate_glass": 1
+      },
+      "baseRatePerSec": 0.8
+    },
+    {
+      "id": "li_ion_battery_pack_assembly",
+      "nameVi": "Chế Tạo Tổ Hợp Pin Li-Ion Mật Độ Năng Lượng Cao",
+      "nameEn": "High-Density Li-Ion Battery Cell Fabrication",
+      "equationDisplay": "Li + Cu + C + H₂SO₄(el) → Li-Ion Battery Pack",
+      "category": "semiconductor_battery",
+      "machineTypes": [
+        "fabricator"
+      ],
+      "minTempK": 300,
+      "electricalDemandKW": 14,
+      "enthalpyDeltaKJ": -45,
+      "inputsKg": {
+        "lithium_metal": 0.15,
+        "electrolytic_copper": 0.35,
+        "coal": 0.25
+      },
+      "outputsKg": {
+        "battery_cell_pack": 0.75
+      },
+      "baseRatePerSec": 0.75
+    },
+    {
+      "id": "direct_sulfuric_one_step_lab",
+      "nameVi": "Tổng Hợp Nhanh H₂SO₄ Từ Lưu Huỳnh & Nước",
+      "nameEn": "Integrated Compact Contact H₂SO₄ Process",
+      "equationDisplay": "2S + 3O₂ + 2H₂O → 2H₂SO₄",
+      "category": "acid_synthesis",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 560,
+      "electricalDemandKW": 15,
+      "enthalpyDeltaKJ": -530,
+      "inputsKg": {
+        "sulfur": 0.32,
+        "water": 0.18
+      },
+      "outputsKg": {
+        "sulfuric_acid": 0.98
+      },
+      "baseRatePerSec": 0.75
+    },
+    {
+      "id": "octane_gasoline_combustion",
+      "nameVi": "Đốt Cháy Xăng Octane Sinh Nhiệt & Điện Năng",
+      "nameEn": "Octane Gasoline Stoichiometric Combustion",
+      "equationDisplay": "2C₈H₁₈ + 25O₂ → 16CO₂ + 18H₂O (ΔH = -46.4 MJ/kg)",
+      "category": "combustion_hazard",
+      "machineTypes": [
+        "fuel_generator",
+        "ice_engine"
+      ],
+      "minTempK": 553,
+      "electricalDemandKW": 0,
+      "enthalpyDeltaKJ": -5290,
+      "inputsKg": {
+        "gasoline": 0.114
+      },
+      "outputsKg": {
+        "carbon_dioxide": 0.352,
+        "steam": 0.162
+      },
+      "baseRatePerSec": 1
+    },
+    {
+      "id": "hydrolox_rocket_combustion",
+      "nameVi": "Phản Ứng Đốt Nhiên Liệu Tên Lửa Hydro - Oxy",
+      "nameEn": "Hydrolox Cryogenic Rocket Combustion",
+      "equationDisplay": "2H₂ + O₂ → 2H₂O(g) (ΔH = -120 MJ/kg H₂)",
+      "category": "combustion_hazard",
+      "machineTypes": [
+        "thruster",
+        "fuel_generator"
+      ],
+      "minTempK": 773,
+      "electricalDemandKW": 0,
+      "enthalpyDeltaKJ": -484,
+      "inputsKg": {
+        "liquid_hydrogen": 0.04,
+        "liquid_oxygen": 0.32
+      },
+      "outputsKg": {
+        "steam": 0.36
+      },
+      "baseRatePerSec": 1.2
+    },
+    {
+      "id": "lithium_water_exothermic_explosion",
+      "nameVi": "Phản Ứng Nổ Nhiệt Kỵ Nước: Lithium + H₂O",
+      "nameEn": "Violent Exothermic Lithium-Water Hazard",
+      "equationDisplay": "2Li + 2H₂O → 2LiOH + H₂↑ + Nhiệt Nổ!",
+      "category": "combustion_hazard",
+      "machineTypes": [
+        "pressure_tank",
+        "chemical_reactor"
+      ],
+      "minTempK": 273,
+      "electricalDemandKW": 0,
+      "enthalpyDeltaKJ": -445,
+      "inputsKg": {
+        "lithium_metal": 0.14,
+        "water": 0.36
+      },
+      "outputsKg": {
+        "liquid_hydrogen": 0.02
+      },
+      "baseRatePerSec": 2.5
+    },
+    {
+      "id": "acid_steel_wall_corrosion",
+      "nameVi": "Ăn Mòn Hóa Học Axit H₂SO₄ Phá Hủy Thành Ống Thép",
+      "nameEn": "Sulfuric Acid Carbon-Steel Pipe Wall Corrosion",
+      "equationDisplay": "Fe + H₂SO₄ → FeSO₄ + H₂↑ (Bào Mòn mm/s!)",
+      "category": "combustion_hazard",
+      "machineTypes": [
+        "pipe",
+        "pressure_tank"
+      ],
+      "minTempK": 275,
+      "electricalDemandKW": 0,
+      "enthalpyDeltaKJ": -98,
+      "inputsKg": {
+        "sulfuric_acid": 0.1
+      },
+      "outputsKg": {
+        "liquid_hydrogen": 0.002
+      },
+      "baseRatePerSec": 1
+    },
+    {
+      "id": "uo2_fission_steam_generation",
+      "nameVi": "Phản Ứng Phân Hạch UO₂ Sinh Hơi Nước Siêu Cao Áp",
+      "nameEn": "UO₂ Fission High-Pressure Steam Generation",
+      "equationDisplay": "UO₂ + H₂O (l) → Steam (480 Bar) + 240 kW_th",
+      "category": "metallurgy",
+      "machineTypes": [
+        "nuclear_reactor",
+        "steam_turbine"
+      ],
+      "minTempK": 560,
+      "electricalDemandKW": 0,
+      "enthalpyDeltaKJ": -2400,
+      "inputsKg": {
+        "uranium_fuel": 0.002,
+        "water": 1.5
+      },
+      "outputsKg": {
+        "steam": 1.48
+      },
+      "baseRatePerSec": 1.2
+    },
+    {
+      "id": "thorium_molten_salt_breeder",
+      "nameVi": "Lò Phản Ứng Tái Sinh Muối Nóng Chảy Thorium",
+      "nameEn": "Thorium Molten Salt Breeder Steam Loop",
+      "equationDisplay": "ThF₄·LiF + H₂O → High-Enthalpy Steam",
+      "category": "metallurgy",
+      "machineTypes": [
+        "nuclear_reactor",
+        "steam_turbine"
+      ],
+      "minTempK": 720,
+      "electricalDemandKW": 0,
+      "enthalpyDeltaKJ": -2100,
+      "inputsKg": {
+        "thorium_salt": 0.002,
+        "water": 1.4
+      },
+      "outputsKg": {
+        "steam": 1.38
+      },
+      "baseRatePerSec": 1.1
+    },
+    {
+      "id": "hydrolox_cryo_synthesis",
+      "nameVi": "Tổng Hợp Nhiên Liệu Lạnh Hydrolox Tên Lửa",
+      "nameEn": "Hydrolox Cryogenic Propellant Synthesis",
+      "equationDisplay": "2H₂ + O₂ (Cryo) → Conditioned Hydrolox Propellant",
+      "category": "electrolysis",
+      "machineTypes": [
+        "electrolyzer",
+        "chemical_reactor"
+      ],
+      "minTempK": 295,
+      "electricalDemandKW": 12,
+      "enthalpyDeltaKJ": -120,
+      "inputsKg": {
+        "water": 0.9
+      },
+      "outputsKg": {
+        "liquid_hydrogen": 0.1,
+        "liquid_oxygen": 0.8
+      },
+      "baseRatePerSec": 0.6
+    },
+    {
+      "id": "methalox_sabatier_synthesis",
+      "nameVi": "Tổng Hợp Nhiên Liệu Tên Lửa Methalox (Chu Trình Sabatier)",
+      "nameEn": "Methalox Sabatier Propellant Synthesis",
+      "equationDisplay": "CO₂ + 4H₂ → CH₄ + 2H₂O",
+      "category": "petrochemical",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 620,
+      "electricalDemandKW": 8,
+      "enthalpyDeltaKJ": -165,
+      "inputsKg": {
+        "carbon_dioxide": 0.44,
+        "liquid_hydrogen": 0.08
+      },
+      "outputsKg": {
+        "methane": 0.16,
+        "water": 0.36
+      },
+      "baseRatePerSec": 0.75
+    }
+  ]
+}
