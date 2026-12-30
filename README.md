@@ -1,8 +1,8 @@
-# PROJECT AETHERFORGE v4.0.0 — "OMEGA REALITY"
+# PROJECT AETHERFORGE v5.0.0 — "HYPERFORGE"
 
 **Official Binary-Only Distribution / Kho Phân Phối Bản Cài Đặt Chính Thức**
 
-[![Version](https://img.shields.io/badge/release-v4.0.0--OMEGA%20REALITY-f59e0b)](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/latest)
+[![Version](https://img.shields.io/badge/release-v5.0.0--HYPERFORGE-f59e0b)](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20x64-0ea5e9)](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/latest)
 [![Web Demo](https://img.shields.io/badge/web%20demo-Cloudflare%20Pages-22c55e)](https://aetherforge-web-demo.pages.dev)
 [![License](https://img.shields.io/badge/license-Proprietary%20All%20Rights%20Reserved-ef4444)](./LICENSE)
@@ -26,22 +26,23 @@
 | --- | --- | --- |
 | World Size / Kích thước thế giới | 600 m x 600 m sector (`300 m` half-extent) | Unlimited 64-bit FloatingOrigin / Không giới hạn |
 | Max Parts per Assembly / Số chi tiết tối đa | 250 parts | 10,000 parts |
-| Starter Blueprints / Mẫu lắp ráp có sẵn | 4 (`rover_4x4`, `vtol_craft`, `mini_refinery`, `maglev_hyper_sled`) | All starter blueprints / Mở khóa toàn bộ |
+| Starter Blueprints / Mẫu lắp ráp có sẵn | 4 (`rover_4x4`, `vtol_craft`, `mini_refinery`, `maglev_hyper_sled`) | All 11 starter blueprints / Mở khóa toàn bộ |
+| 3D Blender GLB Assets / Mô hình 3D Blender | All 16 `.glb` models (2.04 MB) | All 16 `.glb` models (2.04 MB) |
 | STEM Challenges / Thử thách STEM | First 2 challenges / 2 thử thách đầu | All 8 challenges / Toàn bộ 8 thử thách |
 | LAN / WebRTC Co-op | Not included / Không bao gồm | Enabled / Hỗ trợ đầy đủ |
-| Save Storage / Lưu trữ thế giới | Browser storage (IndexedDB) | Native disk saves (Tauri v2 IPC) |
+| Save Storage / Lưu trữ thế giới | Browser storage (IndexedDB, schema v7) | Native disk saves (Tauri v2 IPC, schema v7) |
 | Platform / Nền tảng | Modern WebGL2 browsers & Android touch | Windows 10/11 x64 & Linux x64 |
 
 ---
 
 ## English — Download, Install & Verify
 
-### What's New in v4.0.0 "OMEGA REALITY"
-- **Rapier3D Spawn/Drop Stability Fix:** Per-step `resetForces`/`resetTorques`, per-assembly `CollisionGroups`/`SolverGroups`, 5-point terrain AABB placement, and 0.28s settle damping.
-- **New Numerical Solvers (`MathSolvers.ts`):** Bounded RK4 ODE, singularity-safe DLS 2-DOF/3-DOF IK, MNA circuit solver, Euler-Bernoulli, Von-Mises, thermal shock, Arrhenius, Antoine, ISA, and Sutton-Graves.
-- **11 New Parts & 2 New Starter Blueprints:** `maglev_rail`, `eddy_brake`, `rocket_decoupler`, `aero_parachute`, `orbital_satellite`, `acoustic_sonar`, `winch_cable`, `electromagnet_grapple`, `lightning_rod`, `floodlight_lamp`, and `shaped_charge` (plus `maglev_hyper_sled` unlocked in `web_demo`).
-- **Expanded Chemistry & World Events:** 58 SI materials, 48 stoichiometric reactions (Haber-Bosch, Kroll Ti, Contact H2SO4, Ostwald, Claus, Catalytic Cracking), and `WorldEventDirector` (`thunderstorm`, `eclipse`, `eruption`, `aurora`).
-- **Schema v6 & 8 STEM Challenges:** Seamless v5 -> v6 save migration and 8 live engineering challenges.
+### What's New in v5.0.0 "HYPERFORGE"
+- **Blender 4.0.2 Headless 3D Pipeline:** 16 optimized industrial/CAD `.glb` models (`2.036 MB`, max `226.5 KB`) with procedural fallback and shared-geometry disposal safety.
+- **Scrap-Mechanic Hotbar `1–9` & Zen-CAD Drawers `F2–F5`:** `92.9%` clear viewport, Hydraulic Lift (`↑/↓` & Rescue), Connect Tool 3D Port Orbs + `CW ↔ CCW` spin flip (`RMB`) + 1-click `Auto-Rig`, Paint & Weld-Repair, Click-and-Drag 1 mm extrusion, `[Q]`/`MMB` Eyedropper, 3-axis rotation (`[R]`/`[Shift+R]`/`[X]`), and seated cockpit `1–4` triggers.
+- **Upgraded VFX & Post-Processing:** AgX-style highlight chroma preservation, ACES Filmic, FidelityFX-inspired CAS sharpening, and altitude-responsive Mach shock-diamond thruster plumes.
+- **Next-Gen Solvers & Physics:** Dormand-Prince RK45, 6-DOF SE(3) DLS IK, Sparse CSR PCG, Radix-2 FFT Spectrum tab, Peng-Robinson EOS, Laval nozzle, 2D Pacejka tire ellipse + temperature + anti-roll, 6-speed drivetrain, motorized bearing torque, and Miner's fatigue.
+- **Expanded SI Chemistry (`schemaVersion = 7`):** 68 SI materials, 58 unique balanced reactions, Gibbs `ΔG(T)` + Le Chatelier Haber-Bosch calculator, Nernst voltage, and latent-heat phase buffering.
 
 ### Download & Install — Windows (x64)
 1. Open [Latest Releases](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/latest) and download one of:
@@ -78,7 +79,7 @@ Always verify your downloaded installer matches the official SHA-256 checksum pu
 **Windows (PowerShell):**
 ```powershell
 # Replace the filename with the exact installer you downloaded
-$file = "Project Aetherforge_4.0.0_x64-setup.exe"
+$file = "Project Aetherforge_5.0.0_x64-setup.exe"
 $actual = (Get-FileHash -Path $file -Algorithm SHA256).Hash.ToLower()
 Write-Host "Actual SHA256: $actual"
 Select-String -Path .\SHA256SUMS.txt -SimpleMatch $file
@@ -100,12 +101,12 @@ Expected output: `<installer-filename>: OK`.
 
 ## Tiếng Việt — Tải Xuống, Cài Đặt & Xác Minh
 
-### Điểm Mới Trong v4.0.0 "OMEGA REALITY"
-- **Sửa triệt để lỗi vật lý spawn/thả kích trên Rapier3D:** `resetForces`/`resetTorques` mỗi bước, `CollisionGroups`/`SolverGroups` chống tự va chạm theo cụm lắp ráp, căn chỉnh AABB địa hình 5 điểm và giảm chấn ổn định 0.28s.
-- **Bộ giải số học mới (`MathSolvers.ts`):** RK4 ODE giới hạn, DLS IK 2-DOF/3-DOF chống kỳ dị, mạch MNA Kirchhoff, Euler-Bernoulli, Von-Mises, sốc nhiệt, Arrhenius, Antoine, ISA và Sutton-Graves.
-- **11 chi tiết mới & 2 mẫu lắp ráp mới:** `maglev_rail`, `eddy_brake`, `rocket_decoupler`, `aero_parachute`, `orbital_satellite`, `acoustic_sonar`, `winch_cable`, `electromagnet_grapple`, `lightning_rod`, `floodlight_lamp`, `shaped_charge` (đã mở khóa `maglev_hyper_sled` trên bản `web_demo`).
-- **Mở rộng hóa học & sự kiện thế giới:** 58 vật liệu SI, 48 phản ứng hóa học (Haber-Bosch, Kroll Ti, Contact H2SO4, Ostwald, Claus, Catalytic Cracking) cùng `WorldEventDirector` (`thunderstorm`, `eclipse`, `eruption`, `aurora`).
-- **Schema lưu trữ v6 & 8 thử thách STEM:** Nâng cấp dữ liệu v5 -> v6 an toàn và 8 thử thách kỹ thuật đo trực tiếp từ mô phỏng.
+### Điểm Mới Trong v5.0.0 "HYPERFORGE"
+- **Pipeline 3D Blender 4.0.2:** 16 mô hình `.glb` công nghiệp/CAD tối ưu hóa (`2.036 MB`, lớn nhất `226.5 KB`), có dự phòng hình học thủ tục và bảo vệ hủy hình học dùng chung.
+- **Thanh Scrap-Mechanic Hotbar `1–9` & Zen-CAD `F2–F5`:** 92.9% màn hình trống, Bàn Nâng Thủy Lực (`↑/↓` & Cứu Hộ), Đấu Dây 3D Port Orbs + đảo chiều `CW ↔ CCW` (`RMB`) + 1-click `Auto-Rig`, Sơn & Hàn Sửa mỏi vật liệu, kéo đùn 1 mm (`Click-and-Drag`), hút mẫu `[Q]`/`MMB`, xoay 3 trục (`[R]`/`[Shift+R]`/`[X]`), và phím tắt buồng lái `1–4`.
+- **Nâng Cấp VFX & Hậu Kỳ:** Bảo toàn sắc độ vùng sáng AgX-style, ACES Filmic, làm nét CAS (FidelityFX), và luồng phụt Mach shock-diamond biến thiên theo độ cao.
+- **Giải Thuật & Vật Lý Thế Hệ Mới:** Dormand-Prince RK45, 6-DOF SE(3) DLS IK, Sparse CSR PCG, tab Phổ Tần Số Radix-2 FFT, khí thực Peng-Robinson, vòi phụt Laval, lốp Pacejka 2D + nhiệt độ + thanh chống lật, hộp số 6 cấp, mô-men khớp bearing và mỏi vật liệu Miner's rule.
+- **Mở Rộng Hóa Học SI (`schemaVersion = 7`):** 68 vật liệu SI, 58 phản ứng cân bằng độc nhất, máy tính Gibbs `ΔG(T)` + Le Chatelier (Haber-Bosch), điện áp Nernst và đệm nhiệt ẩn chuyển pha.
 
 ### Tải Xuống & Cài Đặt — Windows (x64)
 1. Truy cập [Bản Phát Hành Mới Nhất](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/latest) và tải một trong hai tệp:
@@ -142,7 +143,7 @@ Luôn đối chiếu mã băm SHA-256 của tệp cài đặt với `SHA256SUMS.
 **Windows (PowerShell):**
 ```powershell
 # Thay ten tep dung voi bo cai ban da tai
-$file = "Project Aetherforge_4.0.0_x64-setup.exe"
+$file = "Project Aetherforge_5.0.0_x64-setup.exe"
 $actual = (Get-FileHash -Path $file -Algorithm SHA256).Hash.ToLower()
 Write-Host "Actual SHA256: $actual"
 Select-String -Path .\SHA256SUMS.txt -SimpleMatch $file

@@ -214,11 +214,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
-          name: "PROJECT AETHERFORGE ${{ steps.meta.outputs.tag }} - OMEGA REALITY (Full PC Edition)"
+          name: "PROJECT AETHERFORGE ${{ steps.meta.outputs.tag }} - HYPERFORGE (Full PC Edition)"
           body: |
-            ## PROJECT AETHERFORGE ${{ steps.meta.outputs.tag }} "OMEGA REALITY" — Full PC Edition
+            ## PROJECT AETHERFORGE ${{ steps.meta.outputs.tag }} "HYPERFORGE" — Full PC Edition
 
             ### English
+            - **Highlights:** 16 Blender 4.0.2 GLB 3D models (`2.036 MB`), Scrap-Mechanic Hotbar `1-9` + `F2-F5` Zen-CAD drawers + 1-click Auto-Rig + `CW/CCW` spin toggle, AgX/CAS/Mach shock-diamond VFX, Dormand-Prince RK45 / 6-DOF SE(3) DLS IK / Radix-2 FFT / Peng-Robinson EOS / Laval nozzle / 2D Pacejka + 6-speed + Miner's fatigue, 68 SI materials & 58 balanced reactions (Gibbs, Le Chatelier, Nernst), `schemaVersion = 7`.
             - **Windows (x64):** `.exe` (NSIS Setup) and `.msi` (Windows Installer).
             - **Linux (x64):** `.AppImage` (portable executable) and `.deb` (Ubuntu/Debian package).
             - **Android / Mobile:** Play the Web Demo mobile touch mode at https://aetherforge-web-demo.pages.dev (native installers target Windows & Linux x64).
@@ -226,6 +227,7 @@ jobs:
             - **License:** Proprietary closed-source software. Binary-only distribution. `Copyright (c) 2026 Project Aetherforge. All Rights Reserved.`
 
             ### Tieng Viet
+            - **Diem moi:** 16 mo hinh 3D Blender 4.0.2 GLB (`2.036 MB`), thanh Scrap-Mechanic Hotbar `1-9` + `F2-F5` Zen-CAD + Auto-Rig 1-click + dao chieu quay `CW/CCW`, VFX AgX/CAS/Mach shock-diamond, Dormand-Prince RK45 / 6-DOF SE(3) DLS IK / Radix-2 FFT / Peng-Robinson / Laval / Pacejka 2D + hop so 6 cap + moi Miner's rule, 68 vat lieu SI & 58 phan ung can bang (Gibbs, Le Chatelier, Nernst), `schemaVersion = 7`.
             - **Windows (x64):** `.exe` (NSIS Setup) va `.msi` (Windows Installer).
             - **Linux (x64):** `.AppImage` (chay truc tiep khong can cai dat) va `.deb` (goi Ubuntu/Debian).
             - **Android / Di dong:** Trai nghiem ban Web Demo ho tro cam ung tai https://aetherforge-web-demo.pages.dev (bo cai dat native chi ho tro Windows & Linux x64).

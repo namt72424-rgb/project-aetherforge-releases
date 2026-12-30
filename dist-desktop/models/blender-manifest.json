@@ -1,0 +1,237 @@
+{
+  "blenderVersion": "4.0.2",
+  "modelCount": 16,
+  "totalBytes": 2134524,
+  "totalMB": 2.036,
+  "models": {
+    "ice_engine": {
+      "filename": "ice_engine.glb",
+      "vertices": 2278,
+      "triangles": 4396,
+      "childNodes": [],
+      "bytes": 197168,
+      "sizeKB": 192.55,
+      "sha256": "7828de6c73871a1dc9fd09a13bcc1f0e8b75e8d46fdeee509f014c856f3d08b2",
+      "threeBoundsSize": [
+        1.0,
+        0.7325,
+        0.9188
+      ]
+    },
+    "suspension_wheel": {
+      "filename": "suspension_wheel.glb",
+      "vertices": 2298,
+      "triangles": 4392,
+      "childNodes": [
+        "coilStrut",
+        "wheelHub"
+      ],
+      "bytes": 188880,
+      "sizeKB": 184.45,
+      "sha256": "0b18df728f5d8c67d2a7336716816afc4aa0b93b3457af3cce7a667c3057aa40",
+      "threeBoundsSize": [
+        0.3707,
+        1.0,
+        0.9098
+      ]
+    },
+    "driver_seat": {
+      "filename": "driver_seat.glb",
+      "vertices": 1148,
+      "triangles": 2208,
+      "childNodes": [],
+      "bytes": 102356,
+      "sizeKB": 99.96,
+      "sha256": "c3dc297654a52804478fb18df9dbf4d861918779aaefecd18467a50626f2d9ac",
+      "threeBoundsSize": [
+        0.7239,
+        1.0,
+        0.8389
+      ]
+    },
+    "thruster": {
+      "filename": "thruster.glb",
+      "vertices": 2894,
+      "triangles": 5632,
+      "childNodes": [],
+      "bytes": 226196,
+      "sizeKB": 220.89,
+      "sha256": "48d817caff5f7d52cd12226fc08440efea3e5bec73cac5cfdd4c6923116ff23f",
+      "threeBoundsSize": [
+        0.7142,
+        1.0,
+        0.7142
+      ]
+    },
+    "nuclear_reactor": {
+      "filename": "nuclear_reactor.glb",
+      "vertices": 2984,
+      "triangles": 5752,
+      "childNodes": [],
+      "bytes": 231948,
+      "sizeKB": 226.51,
+      "sha256": "3a2423790024b2f0a16ee21a226339be1394eecba26c99e9db0bf6c630651612",
+      "threeBoundsSize": [
+        0.9855,
+        1.0,
+        0.9855
+      ]
+    },
+    "blast_furnace": {
+      "filename": "blast_furnace.glb",
+      "vertices": 2314,
+      "triangles": 4560,
+      "childNodes": [],
+      "bytes": 187200,
+      "sizeKB": 182.81,
+      "sha256": "ea7b6322f2059a04b5a320c478e1c98d50a183a374da79b2d14d4945c6d287ce",
+      "threeBoundsSize": [
+        0.8739,
+        1.0,
+        0.9193
+      ]
+    },
+    "distillation_tower": {
+      "filename": "distillation_tower.glb",
+      "vertices": 2246,
+      "triangles": 4390,
+      "childNodes": [],
+      "bytes": 183392,
+      "sizeKB": 179.09,
+      "sha256": "a94c167f8cfb5c4ee82c20e5a7caa39c874114f5cb49d343ca10e0748a965564",
+      "threeBoundsSize": [
+        0.6302,
+        1.0,
+        0.4228
+      ]
+    },
+    "robotic_arm": {
+      "filename": "robotic_arm.glb",
+      "vertices": 792,
+      "triangles": 1528,
+      "childNodes": [],
+      "bytes": 70656,
+      "sizeKB": 69.0,
+      "sha256": "d5006dd0b53551d33e409197dbba0b7e6f638a490da37654ff00c20baf54a5a2",
+      "threeBoundsSize": [
+        0.5743,
+        1.0,
+        0.8345
+      ]
+    },
+    "electric_motor": {
+      "filename": "electric_motor.glb",
+      "vertices": 1712,
+      "triangles": 3296,
+      "childNodes": [],
+      "bytes": 139260,
+      "sizeKB": 136.0,
+      "sha256": "5670fbd108427c87f44073d9b29acc5b0230d85f94873d60d03199e775470e1e",
+      "threeBoundsSize": [
+        0.7258,
+        1.0,
+        0.8091
+      ]
+    },
+    "bearing": {
+      "filename": "bearing.glb",
+      "vertices": 1744,
+      "triangles": 3340,
+      "childNodes": [],
+      "bytes": 124076,
+      "sizeKB": 121.17,
+      "sha256": "9c7e28a5174dc2cd9b5d9ebc6173cf93981b25b41b7485e47f34cb514b31ca76",
+      "threeBoundsSize": [
+        1.0,
+        0.4598,
+        0.9927
+      ]
+    },
+    "hydraulic_piston": {
+      "filename": "hydraulic_piston.glb",
+      "vertices": 1156,
+      "triangles": 2264,
+      "childNodes": [],
+      "bytes": 100172,
+      "sizeKB": 97.82,
+      "sha256": "af92cd4db6e61183ac277f4ff67ee5d3b0465358bab8a41666ce87a970b06da5",
+      "threeBoundsSize": [
+        0.3517,
+        1.0,
+        0.3034
+      ]
+    },
+    "hydraulic_lift": {
+      "filename": "hydraulic_lift.glb",
+      "vertices": 560,
+      "triangles": 1036,
+      "childNodes": [],
+      "bytes": 51496,
+      "sizeKB": 50.29,
+      "sha256": "8acd66ed3fc9d02e7ec2da99588412bf33a26a4e5d2c143a20dcb35fd8d49d5d",
+      "threeBoundsSize": [
+        1.0,
+        0.5026,
+        0.9148
+      ]
+    },
+    "core_drill": {
+      "filename": "core_drill.glb",
+      "vertices": 1036,
+      "triangles": 2032,
+      "childNodes": [],
+      "bytes": 90420,
+      "sizeKB": 88.3,
+      "sha256": "822209ae575dcde8e2fdd80e09fbfd0d3dc6b7e9c788af49adc5f62f636a5803",
+      "threeBoundsSize": [
+        0.5365,
+        1.0,
+        0.5365
+      ]
+    },
+    "wind_turbine": {
+      "filename": "wind_turbine.glb",
+      "vertices": 562,
+      "triangles": 1088,
+      "childNodes": [
+        "rotor"
+      ],
+      "bytes": 52696,
+      "sizeKB": 51.46,
+      "sha256": "84b173719252b4d60544d729b9cdde4467861ce1889ec40cd2e81068e9392a66",
+      "threeBoundsSize": [
+        0.6328,
+        1.0,
+        0.3221
+      ]
+    },
+    "chemical_reactor": {
+      "filename": "chemical_reactor.glb",
+      "vertices": 1486,
+      "triangles": 2836,
+      "childNodes": [],
+      "bytes": 119668,
+      "sizeKB": 116.86,
+      "sha256": "83eeca53999a3970bf5863200c6eafcaa59f910283d6b465eacd4f733847bb64",
+      "threeBoundsSize": [
+        0.7188,
+        1.0,
+        0.6931
+      ]
+    },
+    "plc_controller": {
+      "filename": "plc_controller.glb",
+      "vertices": 760,
+      "triangles": 1396,
+      "childNodes": [],
+      "bytes": 68940,
+      "sizeKB": 67.32,
+      "sha256": "ee93f25ca1ddf7fa39e7f15796f43bdb27701b26c3aeff4e0d7006b4862635aa",
+      "threeBoundsSize": [
+        1.0,
+        0.3469,
+        0.7561
+      ]
+    }
+  }
+}

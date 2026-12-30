@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "4.1.0",
   "unitSystem": "SI (kg, m, s, K, kPa, kJ, MPa, Ohm*m)",
-  "materialCount": 45,
-  "reactionCount": 36,
+  "materialCount": 68,
+  "reactionCount": 58,
   "materials": {
     "structural_steel": {
       "id": "structural_steel",
@@ -651,7 +651,15 @@
       "colorHex": 959977,
       "metalness": 0,
       "roughness": 0.1,
-      "textureKey": "polymer"
+      "textureKey": "polymer",
+      "latentHeatFusionJKg": 334000,
+      "latentHeatVapJKg": 2257000,
+      "antoineABC": [
+        8.07131,
+        1730.63,
+        233.426
+      ],
+      "standardEntropyJMolK": 69.95
     },
     "steam": {
       "id": "steam",
@@ -675,7 +683,12 @@
       "colorHex": 14870768,
       "metalness": 0,
       "roughness": 0.5,
-      "textureKey": "polymer"
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 2257000,
+      "criticalTempK": 647.1,
+      "criticalPressureMPa": 22.064,
+      "acentricFactor": 0.344,
+      "standardEntropyJMolK": 188.84
     },
     "crude_oil": {
       "id": "crude_oil",
@@ -819,7 +832,13 @@
       "colorHex": 3718648,
       "metalness": 0,
       "roughness": 0.2,
-      "textureKey": "polymer"
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 446000,
+      "criticalTempK": 33.15,
+      "criticalPressureMPa": 1.296,
+      "acentricFactor": -0.219,
+      "standardEntropyJMolK": 130.68,
+      "standardElectrodePotentialV": 0
     },
     "liquid_oxygen": {
       "id": "liquid_oxygen",
@@ -843,7 +862,13 @@
       "colorHex": 6333946,
       "metalness": 0,
       "roughness": 0.2,
-      "textureKey": "polymer"
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 213000,
+      "criticalTempK": 154.58,
+      "criticalPressureMPa": 5.043,
+      "acentricFactor": 0.022,
+      "standardEntropyJMolK": 205.15,
+      "standardElectrodePotentialV": 1.229
     },
     "methane": {
       "id": "methane",
@@ -867,7 +892,12 @@
       "colorHex": 3462041,
       "metalness": 0,
       "roughness": 0.2,
-      "textureKey": "polymer"
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 510000,
+      "criticalTempK": 190.56,
+      "criticalPressureMPa": 4.599,
+      "acentricFactor": 0.011,
+      "standardEntropyJMolK": 186.25
     },
     "carbon_monoxide": {
       "id": "carbon_monoxide",
@@ -891,7 +921,12 @@
       "colorHex": 9741240,
       "metalness": 0,
       "roughness": 0.3,
-      "textureKey": "polymer"
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 215000,
+      "criticalTempK": 132.86,
+      "criticalPressureMPa": 3.494,
+      "acentricFactor": 0.05,
+      "standardEntropyJMolK": 197.66
     },
     "carbon_dioxide": {
       "id": "carbon_dioxide",
@@ -915,7 +950,11 @@
       "colorHex": 6583435,
       "metalness": 0,
       "roughness": 0.4,
-      "textureKey": "polymer"
+      "textureKey": "polymer",
+      "criticalTempK": 304.13,
+      "criticalPressureMPa": 7.377,
+      "acentricFactor": 0.224,
+      "standardEntropyJMolK": 213.79
     },
     "sulfur_dioxide": {
       "id": "sulfur_dioxide",
@@ -939,7 +978,12 @@
       "colorHex": 16436245,
       "metalness": 0,
       "roughness": 0.4,
-      "textureKey": "polymer"
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 389000,
+      "criticalTempK": 430.8,
+      "criticalPressureMPa": 7.884,
+      "acentricFactor": 0.256,
+      "standardEntropyJMolK": 248.22
     },
     "sulfur_trioxide": {
       "id": "sulfur_trioxide",
@@ -963,7 +1007,11 @@
       "colorHex": 16638023,
       "metalness": 0,
       "roughness": 0.4,
-      "textureKey": "polymer"
+      "textureKey": "polymer",
+      "criticalTempK": 490.9,
+      "criticalPressureMPa": 8.21,
+      "acentricFactor": 0.422,
+      "standardEntropyJMolK": 256.77
     },
     "sulfuric_acid": {
       "id": "sulfuric_acid",
@@ -987,7 +1035,8 @@
       "colorHex": 10741301,
       "metalness": 0,
       "roughness": 0.14,
-      "textureKey": "polymer"
+      "textureKey": "polymer",
+      "standardEntropyJMolK": 156.9
     },
     "chlorine": {
       "id": "chlorine",
@@ -1011,7 +1060,13 @@
       "colorHex": 12513892,
       "metalness": 0,
       "roughness": 0.3,
-      "textureKey": "polymer"
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 288000,
+      "criticalTempK": 416.9,
+      "criticalPressureMPa": 7.991,
+      "acentricFactor": 0.069,
+      "standardEntropyJMolK": 223.08,
+      "standardElectrodePotentialV": 1.358
     },
     "uranium_fuel": {
       "id": "uranium_fuel",
@@ -1085,6 +1140,654 @@
       "roughness": 0.1,
       "opacity": 0.78,
       "textureKey": "polymer"
+    },
+    "ammonia": {
+      "id": "ammonia",
+      "nameVi": "Amoniac Cong Nghiep (NH3)",
+      "nameEn": "Anhydrous Ammonia (NH3)",
+      "formula": "NH3",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 0.73,
+      "molarMassKgMol": 0.01703,
+      "specificHeatJKgK": 2090,
+      "thermalConductivityWMK": 0.024,
+      "meltingPointK": 195.4,
+      "boilingPointK": 239.8,
+      "autoignitionTempK": 924,
+      "combustionEnthalpyJKg": 18600000,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 100000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 10875900,
+      "metalness": 0,
+      "roughness": 0.25,
+      "opacity": 0.52,
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 1371000,
+      "antoineABC": [
+        7.55466,
+        1002.711,
+        247.885
+      ],
+      "criticalTempK": 405.4,
+      "criticalPressureMPa": 11.353,
+      "acentricFactor": 0.256,
+      "standardEntropyJMolK": 192.77
+    },
+    "nitrogen": {
+      "id": "nitrogen",
+      "nameVi": "Nito Long / Khi (N2)",
+      "nameEn": "Liquid / Gaseous Nitrogen (N2)",
+      "formula": "N2",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 1.251,
+      "molarMassKgMol": 0.02801,
+      "specificHeatJKgK": 1040,
+      "thermalConductivityWMK": 0.026,
+      "meltingPointK": 63.15,
+      "boilingPointK": 77.36,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 10000000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 12248829,
+      "metalness": 0,
+      "roughness": 0.2,
+      "opacity": 0.35,
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 199000,
+      "antoineABC": [
+        6.49457,
+        255.68,
+        266.55
+      ],
+      "criticalTempK": 126.19,
+      "criticalPressureMPa": 3.396,
+      "acentricFactor": 0.037,
+      "standardEntropyJMolK": 191.61
+    },
+    "hydrogen_sulfide": {
+      "id": "hydrogen_sulfide",
+      "nameVi": "Hidro Sunfua (H2S)",
+      "nameEn": "Hydrogen Sulfide Gas (H2S)",
+      "formula": "H2S",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 1.539,
+      "molarMassKgMol": 0.03408,
+      "specificHeatJKgK": 1003,
+      "thermalConductivityWMK": 0.014,
+      "meltingPointK": 187.7,
+      "boilingPointK": 212.8,
+      "autoignitionTempK": 533,
+      "combustionEnthalpyJKg": 15200000,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 100000000000000,
+      "acidCorrosionSensitivity": 0.015,
+      "waterReactive": false,
+      "colorHex": 14285213,
+      "metalness": 0,
+      "roughness": 0.3,
+      "opacity": 0.48,
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 548000
+    },
+    "titanium_tetrachloride": {
+      "id": "titanium_tetrachloride",
+      "nameVi": "Titan Tetraclorua (TiCl4)",
+      "nameEn": "Titanium Tetrachloride (TiCl4)",
+      "formula": "TiCl4",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 1726,
+      "molarMassKgMol": 0.18968,
+      "specificHeatJKgK": 760,
+      "thermalConductivityWMK": 0.12,
+      "meltingPointK": 249,
+      "boilingPointK": 409.6,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000,
+      "acidCorrosionSensitivity": 0.055,
+      "waterReactive": true,
+      "colorHex": 16707722,
+      "metalness": 0.1,
+      "roughness": 0.2,
+      "opacity": 0.8,
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 193000
+    },
+    "magnesium": {
+      "id": "magnesium",
+      "nameVi": "Magie Kim Loai (Mg)",
+      "nameEn": "Magnesium Metal (Mg)",
+      "formula": "Mg",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 1738,
+      "molarMassKgMol": 0.02431,
+      "specificHeatJKgK": 1023,
+      "thermalConductivityWMK": 156,
+      "meltingPointK": 923,
+      "boilingPointK": 1363,
+      "autoignitionTempK": 746,
+      "combustionEnthalpyJKg": 24700000,
+      "yieldStrengthMPa": 190,
+      "resistivityOhmM": 4.39e-8,
+      "acidCorrosionSensitivity": 0.08,
+      "waterReactive": false,
+      "colorHex": 14870768,
+      "metalness": 0.85,
+      "roughness": 0.28,
+      "textureKey": "aluminum",
+      "thermalExpansion": 0.000026,
+      "latentHeatFusionJKg": 368000,
+      "youngsModulusGPa": 45
+    },
+    "neodymium": {
+      "id": "neodymium",
+      "nameVi": "Neodymi Nam Cham Vinh Cuu (Nd)",
+      "nameEn": "Neodymium Rare-Earth Metal (Nd)",
+      "formula": "Nd",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 7008,
+      "molarMassKgMol": 0.14424,
+      "specificHeatJKgK": 190,
+      "thermalConductivityWMK": 16.5,
+      "meltingPointK": 1297,
+      "boilingPointK": 3347,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 260,
+      "resistivityOhmM": 6.43e-7,
+      "acidCorrosionSensitivity": 0.02,
+      "waterReactive": false,
+      "colorHex": 9741240,
+      "metalness": 0.92,
+      "roughness": 0.22,
+      "textureKey": "titanium",
+      "thermalExpansion": 0.0000096,
+      "latentHeatFusionJKg": 49500,
+      "youngsModulusGPa": 41
+    },
+    "argon": {
+      "id": "argon",
+      "nameVi": "Khi Tro Argon (Ar)",
+      "nameEn": "Argon Shielding Gas (Ar)",
+      "formula": "Ar",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 1.784,
+      "molarMassKgMol": 0.03995,
+      "specificHeatJKgK": 520,
+      "thermalConductivityWMK": 0.0177,
+      "meltingPointK": 83.8,
+      "boilingPointK": 87.3,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 10000000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 12891645,
+      "metalness": 0,
+      "roughness": 0.1,
+      "opacity": 0.3,
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 163000
+    },
+    "boron": {
+      "id": "boron",
+      "nameVi": "Bo Tinh The (B)",
+      "nameEn": "Crystalline Boron (B)",
+      "formula": "B",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 2340,
+      "molarMassKgMol": 0.01081,
+      "specificHeatJKgK": 1026,
+      "thermalConductivityWMK": 27.4,
+      "meltingPointK": 2349,
+      "boilingPointK": 4200,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 310,
+      "resistivityOhmM": 10000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 3359061,
+      "metalness": 0.45,
+      "roughness": 0.4,
+      "textureKey": "carbon_fiber",
+      "thermalExpansion": 0.000005,
+      "youngsModulusGPa": 400
+    },
+    "chromium": {
+      "id": "chromium",
+      "nameVi": "Crom Chong An Mon (Cr)",
+      "nameEn": "Chromium Metal (Cr)",
+      "formula": "Cr",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 7190,
+      "molarMassKgMol": 0.052,
+      "specificHeatJKgK": 449,
+      "thermalConductivityWMK": 93.9,
+      "meltingPointK": 2180,
+      "boilingPointK": 2944,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 390,
+      "resistivityOhmM": 1.25e-7,
+      "acidCorrosionSensitivity": 0.002,
+      "waterReactive": false,
+      "colorHex": 15857145,
+      "metalness": 0.96,
+      "roughness": 0.14,
+      "textureKey": "steel",
+      "thermalExpansion": 0.0000049,
+      "latentHeatFusionJKg": 394000,
+      "youngsModulusGPa": 279
+    },
+    "nickel": {
+      "id": "nickel",
+      "nameVi": "Niken Sieu Hop Kim (Ni)",
+      "nameEn": "Nickel Superalloy Base (Ni)",
+      "formula": "Ni",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 8908,
+      "molarMassKgMol": 0.05869,
+      "specificHeatJKgK": 444,
+      "thermalConductivityWMK": 90.9,
+      "meltingPointK": 1728,
+      "boilingPointK": 3186,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 480,
+      "resistivityOhmM": 6.93e-8,
+      "acidCorrosionSensitivity": 0.008,
+      "waterReactive": false,
+      "colorHex": 13751771,
+      "metalness": 0.9,
+      "roughness": 0.24,
+      "textureKey": "steel",
+      "thermalExpansion": 0.0000134,
+      "latentHeatFusionJKg": 297000,
+      "youngsModulusGPa": 200
+    },
+    "sodium_hydroxide": {
+      "id": "sodium_hydroxide",
+      "nameVi": "Natri Hidroxit (NaOH)",
+      "nameEn": "Sodium Hydroxide (NaOH)",
+      "formula": "NaOH",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 2130,
+      "molarMassKgMol": 0.04,
+      "specificHeatJKgK": 1490,
+      "thermalConductivityWMK": 0.92,
+      "meltingPointK": 596,
+      "boilingPointK": 1661,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 16317180,
+      "metalness": 0.05,
+      "roughness": 0.55,
+      "textureKey": "concrete"
+    },
+    "nitric_acid": {
+      "id": "nitric_acid",
+      "nameVi": "Axit Nitric (HNO3)",
+      "nameEn": "Nitric Acid Oxidizer (HNO3)",
+      "formula": "HNO3",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 1512,
+      "molarMassKgMol": 0.06301,
+      "specificHeatJKgK": 1740,
+      "thermalConductivityWMK": 0.29,
+      "meltingPointK": 231.5,
+      "boilingPointK": 356.2,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 10000,
+      "acidCorrosionSensitivity": 0.06,
+      "waterReactive": false,
+      "colorHex": 16638023,
+      "metalness": 0,
+      "roughness": 0.15,
+      "opacity": 0.72,
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 620000,
+      "antoineABC": [
+        7.5119,
+        1406,
+        221.3
+      ]
+    },
+    "kerosene": {
+      "id": "kerosene",
+      "nameVi": "Nhien Lieu Ten Lua RP-1 (Kerosene)",
+      "nameEn": "Rocket-Grade Kerosene (RP-1)",
+      "formula": "C12H26",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 810,
+      "molarMassKgMol": 0.1703,
+      "specificHeatJKgK": 2010,
+      "thermalConductivityWMK": 0.145,
+      "meltingPointK": 225,
+      "boilingPointK": 489,
+      "autoignitionTempK": 493,
+      "combustionEnthalpyJKg": 43100000,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 16498468,
+      "metalness": 0.05,
+      "roughness": 0.18,
+      "opacity": 0.85,
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 251000,
+      "antoineABC": [
+        6.9024,
+        1428,
+        178
+      ]
+    },
+    "tungsten_alloy": {
+      "id": "tungsten_alloy",
+      "nameVi": "Hợp Kim Vonfram-Reni Siêu Chịu Nhiệt (W-Re)",
+      "nameEn": "Tungsten-Rhenium Refractory Alloy (W-Re)",
+      "formula": "W-25Re",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 19250,
+      "molarMassKgMol": 0.18384,
+      "specificHeatJKgK": 132,
+      "thermalConductivityWMK": 173,
+      "meltingPointK": 3695,
+      "boilingPointK": 5828,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 980,
+      "resistivityOhmM": 5.28e-8,
+      "acidCorrosionSensitivity": 0.001,
+      "waterReactive": false,
+      "colorHex": 4937059,
+      "metalness": 0.92,
+      "roughness": 0.28,
+      "textureKey": "titanium",
+      "thermalExpansion": 0.0000045,
+      "latentHeatFusionJKg": 192000,
+      "youngsModulusGPa": 411,
+      "standardEntropyJMolK": 32.6
+    },
+    "inconel_718": {
+      "id": "inconel_718",
+      "nameVi": "Siêu Hợp Kim Niken Inconel 718",
+      "nameEn": "Inconel 718 Nickel Superalloy",
+      "formula": "Ni-Cr19-Fe18-Nb5",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 8190,
+      "molarMassKgMol": 0.0581,
+      "specificHeatJKgK": 435,
+      "thermalConductivityWMK": 11.4,
+      "meltingPointK": 1609,
+      "boilingPointK": 3000,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 1035,
+      "resistivityOhmM": 0.00000125,
+      "acidCorrosionSensitivity": 0.001,
+      "waterReactive": false,
+      "colorHex": 10265519,
+      "metalness": 0.9,
+      "roughness": 0.24,
+      "textureKey": "titanium",
+      "thermalExpansion": 0.000013,
+      "latentHeatFusionJKg": 290000,
+      "youngsModulusGPa": 205,
+      "standardEntropyJMolK": 31.4
+    },
+    "kevlar_aramid": {
+      "id": "kevlar_aramid",
+      "nameVi": "Sợi Aramid Kevlar Chịu Lực Cao (PPTA)",
+      "nameEn": "Kevlar Aramid Fiber (PPTA)",
+      "formula": "(C₁₄H₁₀N₂O₂)ₙ",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 1440,
+      "molarMassKgMol": 0.23824,
+      "specificHeatJKgK": 1420,
+      "thermalConductivityWMK": 0.04,
+      "meltingPointK": 773,
+      "boilingPointK": 1100,
+      "autoignitionTempK": 798,
+      "combustionEnthalpyJKg": 25000000,
+      "yieldStrengthMPa": 1240,
+      "resistivityOhmM": 10000000000000,
+      "acidCorrosionSensitivity": 0.005,
+      "waterReactive": false,
+      "colorHex": 13934615,
+      "metalness": 0.12,
+      "roughness": 0.62,
+      "textureKey": "carbon_fiber",
+      "thermalExpansion": -0.000002,
+      "youngsModulusGPa": 112
+    },
+    "aerogel_silica": {
+      "id": "aerogel_silica",
+      "nameVi": "Aerogel Silic Cách Nhiệt Siêu Lạnh",
+      "nameEn": "Nanoporous Silica Aerogel Insulator",
+      "formula": "SiO₂ (porous)",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 110,
+      "molarMassKgMol": 0.06008,
+      "specificHeatJKgK": 840,
+      "thermalConductivityWMK": 0.015,
+      "meltingPointK": 1473,
+      "boilingPointK": 2503,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 1.2,
+      "resistivityOhmM": 100000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 13363446,
+      "metalness": 0.02,
+      "roughness": 0.78,
+      "opacity": 0.72,
+      "textureKey": "silicon",
+      "thermalExpansion": 0.000003,
+      "youngsModulusGPa": 0.01,
+      "standardEntropyJMolK": 41.46
+    },
+    "graphene_sheet": {
+      "id": "graphene_sheet",
+      "nameVi": "Tấm Laminate Graphene 2D Siêu Dẫn Nhiệt",
+      "nameEn": "2D Graphene Laminate Sheet (sp2 Carbon)",
+      "formula": "C (sp²)",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 2260,
+      "molarMassKgMol": 0.012011,
+      "specificHeatJKgK": 710,
+      "thermalConductivityWMK": 1400,
+      "meltingPointK": 4510,
+      "boilingPointK": 4827,
+      "autoignitionTempK": 973,
+      "combustionEnthalpyJKg": 32800000,
+      "yieldStrengthMPa": 1850,
+      "resistivityOhmM": 1e-8,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 1580068,
+      "metalness": 0.65,
+      "roughness": 0.16,
+      "textureKey": "carbon_fiber",
+      "thermalExpansion": -0.000001,
+      "youngsModulusGPa": 1000,
+      "standardEntropyJMolK": 5.74
+    },
+    "silicon_carbide": {
+      "id": "silicon_carbide",
+      "nameVi": "Gốm Kỹ Thuật Silic Cacbua (SiC)",
+      "nameEn": "Silicon Carbide Ceramic (SiC)",
+      "formula": "SiC",
+      "phaseAtStp": "solid",
+      "isStructural": true,
+      "densityKgM3": 3210,
+      "molarMassKgMol": 0.0401,
+      "specificHeatJKgK": 670,
+      "thermalConductivityWMK": 120,
+      "meltingPointK": 3003,
+      "boilingPointK": 3500,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 680,
+      "resistivityOhmM": 100,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 4147030,
+      "metalness": 0.38,
+      "roughness": 0.25,
+      "textureKey": "silicon",
+      "thermalExpansion": 0.000004,
+      "youngsModulusGPa": 410,
+      "standardEntropyJMolK": 16.61
+    },
+    "calcium_carbide": {
+      "id": "calcium_carbide",
+      "nameVi": "Canxi Cacbua Công Nghiệp (CaC₂)",
+      "nameEn": "Calcium Carbide Feedstock (CaC₂)",
+      "formula": "CaC₂",
+      "phaseAtStp": "solid",
+      "isStructural": false,
+      "densityKgM3": 2220,
+      "molarMassKgMol": 0.0641,
+      "specificHeatJKgK": 977,
+      "thermalConductivityWMK": 2.1,
+      "meltingPointK": 2433,
+      "boilingPointK": 2573,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 35,
+      "resistivityOhmM": 10000,
+      "acidCorrosionSensitivity": 0.2,
+      "waterReactive": true,
+      "colorHex": 5395035,
+      "metalness": 0.12,
+      "roughness": 0.85,
+      "textureKey": "concrete",
+      "standardEntropyJMolK": 69.96
+    },
+    "acetylene": {
+      "id": "acetylene",
+      "nameVi": "Khí Axetilen Hàn Cắt Oxy-Gas (C₂H₂)",
+      "nameEn": "Acetylene Oxy-Fuel Gas (C₂H₂)",
+      "formula": "C₂H₂",
+      "phaseAtStp": "gas",
+      "isStructural": false,
+      "densityKgM3": 1.097,
+      "molarMassKgMol": 0.02604,
+      "specificHeatJKgK": 1690,
+      "thermalConductivityWMK": 0.021,
+      "meltingPointK": 192.4,
+      "boilingPointK": 189.3,
+      "autoignitionTempK": 578,
+      "combustionEnthalpyJKg": 48200000,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 1000000000000000,
+      "acidCorrosionSensitivity": 0,
+      "waterReactive": false,
+      "colorHex": 16347926,
+      "metalness": 0,
+      "roughness": 0.35,
+      "opacity": 0.55,
+      "textureKey": "hazard",
+      "latentHeatVapJKg": 625000,
+      "criticalTempK": 308.3,
+      "criticalPressureMPa": 6.138,
+      "acentricFactor": 0.187,
+      "standardEntropyJMolK": 200.93
+    },
+    "hydrogen_peroxide": {
+      "id": "hydrogen_peroxide",
+      "nameVi": "Hydro Peroxit Chất Oxy Hóa (H₂O₂)",
+      "nameEn": "Hydrogen Peroxide Oxidizer (H₂O₂)",
+      "formula": "H₂O₂",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 1450,
+      "molarMassKgMol": 0.034015,
+      "specificHeatJKgK": 2619,
+      "thermalConductivityWMK": 0.5,
+      "meltingPointK": 272.7,
+      "boilingPointK": 423.4,
+      "autoignitionTempK": null,
+      "combustionEnthalpyJKg": 0,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 100000,
+      "acidCorrosionSensitivity": 0.03,
+      "waterReactive": false,
+      "colorHex": 14742270,
+      "metalness": 0,
+      "roughness": 0.1,
+      "opacity": 0.72,
+      "textureKey": "polymer",
+      "latentHeatVapJKg": 1517000,
+      "criticalTempK": 730.2,
+      "criticalPressureMPa": 21.7,
+      "acentricFactor": 0.42,
+      "standardEntropyJMolK": 109.6,
+      "standardElectrodePotentialV": 1.776
+    },
+    "hydrazine": {
+      "id": "hydrazine",
+      "nameVi": "Chất Đẩy Tên Lửa Hydrazin (N₂H₄)",
+      "nameEn": "Hydrazine Propellant (N₂H₄)",
+      "formula": "N₂H₄",
+      "phaseAtStp": "liquid",
+      "isStructural": false,
+      "densityKgM3": 1021,
+      "molarMassKgMol": 0.032045,
+      "specificHeatJKgK": 3078,
+      "thermalConductivityWMK": 0.51,
+      "meltingPointK": 275.2,
+      "boilingPointK": 386.7,
+      "autoignitionTempK": 543,
+      "combustionEnthalpyJKg": 19400000,
+      "yieldStrengthMPa": 0,
+      "resistivityOhmM": 100000,
+      "acidCorrosionSensitivity": 0.02,
+      "waterReactive": false,
+      "colorHex": 16007006,
+      "metalness": 0,
+      "roughness": 0.18,
+      "opacity": 0.78,
+      "textureKey": "hazard",
+      "latentHeatVapJKg": 1396000,
+      "criticalTempK": 653.2,
+      "criticalPressureMPa": 14.7,
+      "acentricFactor": 0.316,
+      "standardEntropyJMolK": 121.52
     }
   },
   "reactions": [
@@ -1322,7 +2025,11 @@
         "liquid_hydrogen": 0.1,
         "liquid_oxygen": 0.8
       },
-      "baseRatePerSec": 0.85
+      "baseRatePerSec": 0.85,
+      "reversible": true,
+      "entropyDeltaJMolK": 326.8,
+      "deltaGasMoles": 3,
+      "electrochemicalCellVoltageV": -1.229
     },
     {
       "id": "hall_heroult_aluminum",
@@ -1521,7 +2228,10 @@
         "carbon_monoxide": 0.56,
         "liquid_hydrogen": 0.12
       },
-      "baseRatePerSec": 0.8
+      "baseRatePerSec": 0.8,
+      "reversible": true,
+      "entropyDeltaJMolK": 214.7,
+      "deltaGasMoles": 2
     },
     {
       "id": "water_boiler_steam_gen",
@@ -1582,7 +2292,10 @@
       "outputsKg": {
         "sulfur_trioxide": 1
       },
-      "baseRatePerSec": 0.9
+      "baseRatePerSec": 0.9,
+      "reversible": true,
+      "entropyDeltaJMolK": -187.9,
+      "deltaGasMoles": -1
     },
     {
       "id": "sulfuric_acid_hydration",
@@ -1866,7 +2579,543 @@
         "methane": 0.16,
         "water": 0.36
       },
-      "baseRatePerSec": 0.75
+      "baseRatePerSec": 0.75,
+      "reversible": true,
+      "entropyDeltaJMolK": -172.6,
+      "deltaGasMoles": -2
+    },
+    {
+      "id": "haber_bosch_ammonia",
+      "nameVi": "Tong Hop Amoniac Haber-Bosch (N2 + 3H2 <-> 2NH3)",
+      "nameEn": "Haber-Bosch Ammonia Synthesis",
+      "equationDisplay": "N2 + 3H2 <-> 2NH3",
+      "category": "acid_synthesis",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 673,
+      "electricalDemandKW": 16,
+      "enthalpyDeltaKJ": -92.4,
+      "inputsKg": {
+        "nitrogen": 0.28,
+        "liquid_hydrogen": 0.06
+      },
+      "outputsKg": {
+        "ammonia": 0.34
+      },
+      "baseRatePerSec": 0.8,
+      "activationEnergyKJMol": 42,
+      "reversible": true,
+      "entropyDeltaJMolK": -198.7,
+      "deltaGasMoles": -2
+    },
+    {
+      "id": "rutile_chlorination_ticl4",
+      "nameVi": "Clo Hoa Quang Rutile Tao TiCl4",
+      "nameEn": "Rutile Ore Chlorination to TiCl4",
+      "equationDisplay": "TiO2 + 2C + 2Cl2 -> TiCl4 + 2CO",
+      "category": "metallurgy",
+      "machineTypes": [
+        "chemical_reactor",
+        "blast_furnace"
+      ],
+      "minTempK": 1173,
+      "electricalDemandKW": 19,
+      "enthalpyDeltaKJ": -45,
+      "inputsKg": {
+        "rutile_ore": 0.8,
+        "coal": 0.24,
+        "chlorine": 1.42
+      },
+      "outputsKg": {
+        "titanium_tetrachloride": 1.9,
+        "carbon_monoxide": 0.56
+      },
+      "baseRatePerSec": 0.55,
+      "activationEnergyKJMol": 68
+    },
+    {
+      "id": "kroll_titanium_sponge_reduction",
+      "nameVi": "Quy Trinh Kroll Luyen Titan (TiCl4 + 2Mg -> Ti)",
+      "nameEn": "Kroll Process Titanium Sponge Reduction",
+      "equationDisplay": "TiCl4 + 2Mg -> Ti + 2MgCl2 (Ar shield)",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace",
+        "chemical_reactor"
+      ],
+      "minTempK": 1090,
+      "electricalDemandKW": 24,
+      "enthalpyDeltaKJ": -522,
+      "inputsKg": {
+        "titanium_tetrachloride": 1.9,
+        "magnesium": 0.49
+      },
+      "outputsKg": {
+        "titanium_gr5": 0.48,
+        "slag": 1.9
+      },
+      "baseRatePerSec": 0.5,
+      "activationEnergyKJMol": 62
+    },
+    {
+      "id": "contact_so2_oxidation",
+      "nameVi": "Oxy Hoa Xuc Tac SO2 -> SO3 (V2O5)",
+      "nameEn": "Contact Process SO2 Catalytic Oxidation",
+      "equationDisplay": "2SO2 + O2 <-> 2SO3",
+      "category": "acid_synthesis",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 723,
+      "electricalDemandKW": 8,
+      "enthalpyDeltaKJ": -198,
+      "inputsKg": {
+        "sulfur_dioxide": 1.28,
+        "liquid_oxygen": 0.32
+      },
+      "outputsKg": {
+        "sulfur_trioxide": 1.6
+      },
+      "baseRatePerSec": 0.85,
+      "activationEnergyKJMol": 45,
+      "reversible": true,
+      "entropyDeltaJMolK": -187.9,
+      "deltaGasMoles": -1
+    },
+    {
+      "id": "contact_h2so4_absorption",
+      "nameVi": "Hap Thu SO3 San Xuat H2SO4 (Contact Process)",
+      "nameEn": "Contact Process Sulfuric Acid Absorption",
+      "equationDisplay": "SO3 + H2O -> H2SO4",
+      "category": "acid_synthesis",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 340,
+      "electricalDemandKW": 4,
+      "enthalpyDeltaKJ": -132,
+      "inputsKg": {
+        "sulfur_trioxide": 0.8,
+        "water": 0.18
+      },
+      "outputsKg": {
+        "sulfuric_acid": 0.98
+      },
+      "baseRatePerSec": 0.95,
+      "activationEnergyKJMol": 22
+    },
+    {
+      "id": "catalytic_cracking_bitumen",
+      "nameVi": "Cracking Xuc Tac Nhua Duong -> Xang/Diesel",
+      "nameEn": "Fluid Catalytic Cracking of Heavy Bitumen",
+      "equationDisplay": "Bitumen -> Gasoline + Diesel + CH4",
+      "category": "petrochemical",
+      "machineTypes": [
+        "distillation_tower",
+        "chemical_reactor"
+      ],
+      "minTempK": 773,
+      "electricalDemandKW": 15,
+      "enthalpyDeltaKJ": 120,
+      "inputsKg": {
+        "bitumen": 1
+      },
+      "outputsKg": {
+        "gasoline": 0.45,
+        "diesel": 0.35,
+        "methane": 0.2
+      },
+      "baseRatePerSec": 0.7,
+      "activationEnergyKJMol": 54
+    },
+    {
+      "id": "steam_methane_reforming_syngas",
+      "nameVi": "Reforming Hoi Nuoc Khí Metan (SMR)",
+      "nameEn": "Steam Methane Reforming to Syngas",
+      "equationDisplay": "CH4 + H2O <-> CO + 3H2",
+      "category": "petrochemical",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 973,
+      "electricalDemandKW": 14,
+      "enthalpyDeltaKJ": 206,
+      "inputsKg": {
+        "methane": 0.16,
+        "steam": 0.18
+      },
+      "outputsKg": {
+        "carbon_monoxide": 0.28,
+        "liquid_hydrogen": 0.06
+      },
+      "baseRatePerSec": 0.8,
+      "activationEnergyKJMol": 58,
+      "reversible": true,
+      "entropyDeltaJMolK": 214.7,
+      "deltaGasMoles": 2
+    },
+    {
+      "id": "claus_sulfur_recovery",
+      "nameVi": "Thu Hoi Luu Huynh Claus (2H2S + SO2 -> 3S)",
+      "nameEn": "Claus Desulfurization Sulfur Recovery",
+      "equationDisplay": "2H2S + SO2 -> 3S + 2H2O",
+      "category": "acid_synthesis",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 520,
+      "electricalDemandKW": 5,
+      "enthalpyDeltaKJ": -146,
+      "inputsKg": {
+        "hydrogen_sulfide": 0.68,
+        "sulfur_dioxide": 0.64
+      },
+      "outputsKg": {
+        "sulfur": 0.96,
+        "water": 0.36
+      },
+      "baseRatePerSec": 0.9,
+      "activationEnergyKJMol": 31
+    },
+    {
+      "id": "ostwald_nitric_acid",
+      "nameVi": "Quy Trinh Ostwald Tong Hop Axit Nitric (HNO3)",
+      "nameEn": "Ostwald Nitric Acid Oxidation",
+      "equationDisplay": "NH3 + 2O2 -> HNO3 + H2O",
+      "category": "acid_synthesis",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 823,
+      "electricalDemandKW": 10,
+      "enthalpyDeltaKJ": -413,
+      "inputsKg": {
+        "ammonia": 0.17,
+        "liquid_oxygen": 0.64
+      },
+      "outputsKg": {
+        "nitric_acid": 0.63,
+        "water": 0.18
+      },
+      "baseRatePerSec": 0.72,
+      "activationEnergyKJMol": 44
+    },
+    {
+      "id": "neodymium_magnet_sintering",
+      "nameVi": "Thieu Ket Nam Cham Vinh Cuu NdFeB",
+      "nameEn": "Neodymium Magnet Alloy Sintering (Nd2Fe14B)",
+      "equationDisplay": "2Nd + 14Fe + B -> High-Flux Magnet Alloy",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace",
+        "fabricator"
+      ],
+      "minTempK": 1320,
+      "electricalDemandKW": 26,
+      "enthalpyDeltaKJ": -75,
+      "inputsKg": {
+        "neodymium": 0.29,
+        "pure_iron": 0.78,
+        "boron": 0.01
+      },
+      "outputsKg": {
+        "neodymium": 1.05
+      },
+      "baseRatePerSec": 0.45,
+      "activationEnergyKJMol": 72
+    },
+    {
+      "id": "rp1_kerosene_hydrotreating",
+      "nameVi": "Tinh Che Nhien Lieu Ten Lua RP-1 Kerosene",
+      "nameEn": "RP-1 Rocket Kerosene Hydrotreating",
+      "equationDisplay": "Diesel + H2 (cat) -> RP-1 Kerosene",
+      "category": "petrochemical",
+      "machineTypes": [
+        "distillation_tower",
+        "chemical_reactor"
+      ],
+      "minTempK": 580,
+      "electricalDemandKW": 12,
+      "enthalpyDeltaKJ": -65,
+      "inputsKg": {
+        "diesel": 0.95,
+        "liquid_hydrogen": 0.05
+      },
+      "outputsKg": {
+        "kerosene": 1
+      },
+      "baseRatePerSec": 0.8,
+      "activationEnergyKJMol": 38
+    },
+    {
+      "id": "chlor_alkali_brine_electrolysis",
+      "nameVi": "Dien Phan Muoi Clor-Kiem Tao NaOH, Cl2 & H2",
+      "nameEn": "Chlor-Alkali Brine Electrolysis",
+      "equationDisplay": "Brine + 2H2O -> 2NaOH + Cl2 + H2",
+      "category": "electrolysis",
+      "machineTypes": [
+        "electrolyzer"
+      ],
+      "minTempK": 330,
+      "electricalDemandKW": 22,
+      "enthalpyDeltaKJ": 422,
+      "inputsKg": {
+        "lithium_brine": 0.6,
+        "water": 0.36
+      },
+      "outputsKg": {
+        "sodium_hydroxide": 0.4,
+        "chlorine": 0.35,
+        "liquid_hydrogen": 0.02
+      },
+      "baseRatePerSec": 0.65,
+      "activationEnergyKJMol": 28,
+      "electrochemicalCellVoltageV": -2.19,
+      "deltaGasMoles": 2
+    },
+    {
+      "id": "pem_hydrogen_fuel_cell",
+      "nameVi": "Pin Nhiên Liệu Hydro PEM (H₂ + ½O₂ → H₂O)",
+      "nameEn": "PEM Hydrogen Fuel Cell",
+      "equationDisplay": "2H₂ + O₂ → 2H₂O + Điện Năng",
+      "category": "electrolysis",
+      "machineTypes": [
+        "fuel_generator",
+        "electrolyzer"
+      ],
+      "minTempK": 300,
+      "electricalDemandKW": 0,
+      "enthalpyDeltaKJ": -571.6,
+      "inputsKg": {
+        "liquid_hydrogen": 0.04,
+        "liquid_oxygen": 0.32
+      },
+      "outputsKg": {
+        "water": 0.36
+      },
+      "baseRatePerSec": 0.9,
+      "activationEnergyKJMol": 24,
+      "reversible": true,
+      "entropyDeltaJMolK": -326.8,
+      "deltaGasMoles": -3,
+      "electrochemicalCellVoltageV": 1.229
+    },
+    {
+      "id": "fischer_tropsch_kerosene",
+      "nameVi": "Tổng Hợp Kerosene Fischer-Tropsch (CO + H₂ → RP-1)",
+      "nameEn": "Fischer-Tropsch Synthetic Kerosene",
+      "equationDisplay": "12CO + 25H₂ → C₁₂H₂₆ + 12H₂O",
+      "category": "petrochemical",
+      "machineTypes": [
+        "chemical_reactor",
+        "distillation_tower"
+      ],
+      "minTempK": 493,
+      "electricalDemandKW": 12,
+      "enthalpyDeltaKJ": -165,
+      "inputsKg": {
+        "carbon_monoxide": 0.336,
+        "liquid_hydrogen": 0.05
+      },
+      "outputsKg": {
+        "kerosene": 0.17,
+        "water": 0.216
+      },
+      "baseRatePerSec": 0.72,
+      "activationEnergyKJMol": 48,
+      "reversible": true,
+      "entropyDeltaJMolK": -145,
+      "deltaGasMoles": -2
+    },
+    {
+      "id": "acheson_silicon_carbide",
+      "nameVi": "Tổng Hợp Gốm SiC Theo Quy Trình Acheson",
+      "nameEn": "Acheson Silicon Carbide Synthesis",
+      "equationDisplay": "SiO₂ + 3C → SiC + 2CO",
+      "category": "semiconductor_battery",
+      "machineTypes": [
+        "blast_furnace",
+        "fabricator"
+      ],
+      "minTempK": 2073,
+      "electricalDemandKW": 30,
+      "enthalpyDeltaKJ": 618.5,
+      "inputsKg": {
+        "quartz": 0.601,
+        "coal": 0.36
+      },
+      "outputsKg": {
+        "silicon_carbide": 0.401,
+        "carbon_monoxide": 0.56
+      },
+      "baseRatePerSec": 0.52,
+      "activationEnergyKJMol": 74
+    },
+    {
+      "id": "calcium_carbide_synthesis",
+      "nameVi": "Luyện Canxi Cacbua Lò Hồ Quang (CaO + 3C → CaC₂)",
+      "nameEn": "Electric Arc Calcium Carbide Synthesis",
+      "equationDisplay": "CaO + 3C → CaC₂ + CO",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace"
+      ],
+      "minTempK": 2273,
+      "electricalDemandKW": 28,
+      "enthalpyDeltaKJ": 464.8,
+      "inputsKg": {
+        "quicklime": 0.561,
+        "coal": 0.36
+      },
+      "outputsKg": {
+        "calcium_carbide": 0.641,
+        "carbon_monoxide": 0.28
+      },
+      "baseRatePerSec": 0.6,
+      "activationEnergyKJMol": 70
+    },
+    {
+      "id": "acetylene_hydrolysis",
+      "nameVi": "Thủy Phân Canxi Cacbua Sinh Khí Axetilen (C₂H₂)",
+      "nameEn": "Calcium Carbide Hydrolysis to Acetylene",
+      "equationDisplay": "CaC₂ + H₂O → C₂H₂ + CaO",
+      "category": "petrochemical",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 290,
+      "electricalDemandKW": 2,
+      "enthalpyDeltaKJ": -127,
+      "inputsKg": {
+        "calcium_carbide": 0.641,
+        "water": 0.18
+      },
+      "outputsKg": {
+        "acetylene": 0.26,
+        "quicklime": 0.561
+      },
+      "baseRatePerSec": 0.95,
+      "activationEnergyKJMol": 22
+    },
+    {
+      "id": "anthraquinone_peroxide_synthesis",
+      "nameVi": "Tổng Hợp Hydro Peroxit Quy Trình Anthraquinone",
+      "nameEn": "Anthraquinone Hydrogen Peroxide Synthesis",
+      "equationDisplay": "H₂ + O₂ → H₂O₂",
+      "category": "acid_synthesis",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 325,
+      "electricalDemandKW": 9,
+      "enthalpyDeltaKJ": -187.8,
+      "inputsKg": {
+        "liquid_hydrogen": 0.02,
+        "liquid_oxygen": 0.32
+      },
+      "outputsKg": {
+        "hydrogen_peroxide": 0.34
+      },
+      "baseRatePerSec": 0.78,
+      "activationEnergyKJMol": 34,
+      "reversible": true,
+      "entropyDeltaJMolK": -226.2,
+      "deltaGasMoles": -2
+    },
+    {
+      "id": "raschig_hydrazine_synthesis",
+      "nameVi": "Tổng Hợp Hydrazin Từ Amoniac & Peroxit",
+      "nameEn": "Peroxide-Route Hydrazine Synthesis",
+      "equationDisplay": "2NH₃ + H₂O₂ → N₂H₄ + 2H₂O",
+      "category": "acid_synthesis",
+      "machineTypes": [
+        "chemical_reactor"
+      ],
+      "minTempK": 353,
+      "electricalDemandKW": 11,
+      "enthalpyDeltaKJ": -128.5,
+      "inputsKg": {
+        "ammonia": 0.341,
+        "hydrogen_peroxide": 0.34
+      },
+      "outputsKg": {
+        "hydrazine": 0.32,
+        "water": 0.361
+      },
+      "baseRatePerSec": 0.62,
+      "activationEnergyKJMol": 40
+    },
+    {
+      "id": "cvd_graphene_deposition",
+      "nameVi": "Lắng Đọng Hơi Hóa Học CVD Tấm Graphene 2D",
+      "nameEn": "CVD Graphene Sheet Deposition",
+      "equationDisplay": "CH₄ → C(graphene) + 2H₂",
+      "category": "semiconductor_battery",
+      "machineTypes": [
+        "fabricator",
+        "chemical_reactor"
+      ],
+      "minTempK": 1273,
+      "electricalDemandKW": 24,
+      "enthalpyDeltaKJ": 74.9,
+      "inputsKg": {
+        "methane": 0.16
+      },
+      "outputsKg": {
+        "graphene_sheet": 0.12,
+        "liquid_hydrogen": 0.04
+      },
+      "baseRatePerSec": 0.55,
+      "activationEnergyKJMol": 66,
+      "reversible": true,
+      "entropyDeltaJMolK": 80.7,
+      "deltaGasMoles": 1
+    },
+    {
+      "id": "inconel_superalloy_melting",
+      "nameVi": "Luyện Siêu Hợp Kim Niken Inconel 718",
+      "nameEn": "Inconel 718 Superalloy Vacuum Melting",
+      "equationDisplay": "0.53Ni + 0.19Cr + 0.28Fe → Inconel 718",
+      "category": "metallurgy",
+      "machineTypes": [
+        "blast_furnace"
+      ],
+      "minTempK": 1620,
+      "electricalDemandKW": 30,
+      "enthalpyDeltaKJ": 145,
+      "inputsKg": {
+        "nickel": 0.53,
+        "chromium": 0.19,
+        "pure_iron": 0.28
+      },
+      "outputsKg": {
+        "inconel_718": 1
+      },
+      "baseRatePerSec": 0.58,
+      "activationEnergyKJMol": 64
+    },
+    {
+      "id": "sol_gel_aerogel_drying",
+      "nameVi": "Sấy Siêu Tới Hạn Chế Tạo Aerogel Silic",
+      "nameEn": "Supercritical Sol-Gel Silica Aerogel Drying",
+      "equationDisplay": "SiO₂ (sol-gel) → SiO₂ (aerogel)",
+      "category": "semiconductor_battery",
+      "machineTypes": [
+        "fabricator",
+        "chemical_reactor"
+      ],
+      "minTempK": 520,
+      "electricalDemandKW": 16,
+      "enthalpyDeltaKJ": 85,
+      "inputsKg": {
+        "quartz": 0.5
+      },
+      "outputsKg": {
+        "aerogel_silica": 0.5
+      },
+      "baseRatePerSec": 0.5,
+      "activationEnergyKJMol": 46
     }
   ]
 }
