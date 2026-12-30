@@ -1,23 +1,24 @@
 {
-  "version": "5.0.0",
-  "schemaVersion": 7,
+  "version": "A18.36.0",
+  "semver": "18.36.0",
+  "schemaVersion": 8,
   "releaseDate": "2026-12-30",
   "channel": "stable",
-  "edition": "hyperforge",
+  "edition": "hyperforge-apex",
   "license": "Proprietary - All Rights Reserved (c) 2026 Project Aetherforge",
   "copyright": "Copyright (c) 2026 Project Aetherforge. All Rights Reserved. Proprietary Closed-Source Software.",
-  "notesVi": "Bản v5.0.0 \"HYPERFORGE\" — 16 mô hình 3D Blender 4.0.2 GLB (2.04 MB), thanh Scrap-CAD Hotbar 1-9 kèm Auto-Rig, kéo đùn tham số 1mm, xoay 3 trục [R]/[Shift+R]/[X], 3D Port Orbs & vòng quay CW/CCW, luồng phụt Mach shock-diamond, 68 vật liệu SI & 58 phản ứng hóa học (Peng-Robinson, Gibbs-Le Chatelier, Nernst), giải thuật Dormand-Prince 4(5) / DLS IK 6-DOF / Radix-2 FFT và động lực học lốp Pacejka 2D.",
-  "notesEn": "v5.0.0 \"HYPERFORGE\" — 16 Blender 4.0.2 GLB 3D models (2.04 MB), Scrap-CAD Hotbar 1-9 with 1-click Auto-Rig, click-drag 1mm parametric extrusion, 3-axis rotation [R]/[Shift+R]/[X], 3D Connect Port Orbs & CW/CCW spin rings, altitude-responsive Mach shock-diamond plumes, 68 SI materials & 58 balanced reactions (Peng-Robinson, Gibbs-Le Chatelier, Nernst), Dormand-Prince 4(5) / 6-DOF DLS IK / Radix-2 FFT solvers, and 2D Pacejka tire thermodynamics.",
+  "notesVi": "Bản A18.36.0 \"HYPERFORGE APEX\" — 45 mô hình 3D Blender 4.0.2 GLB (3.74 MB), góc nhìn thứ nhất Multi-Tool & 7 VFX thể tích, Live Coach Scrap-Mechanic [F6] kèm khung xe tập đấu dây, cờ-lê động học [1], nối/gỡ dây hai chiều & Undo/Redo toàn phần, điều khiển tuần tự Khớp Xoay/Piston, hiệu ứng mặt đất WIG, phanh tái sinh 72%, PEM Fuel Cell +48 kW và cách nhiệt siêu lạnh Aerogel giảm 92% thất thoát nhiệt.",
+  "notesEn": "A18.36.0 \"HYPERFORGE APEX\" — 45 Blender 4.0.2 GLB 3D/VFX models (3.74 MB), 1st-person Multi-Tool viewmodel & 7 volumetric VFX meshes, Scrap-Mechanic Live Coach [F6] with practice chassis spawner, Kinetic Wrench impulse [1], bidirectional wire toggle & full Undo/Redo, Bearing/Piston Sequencer, Wing-in-Ground-Effect, 72% Regenerative Braking, +48 kW PEM Hydrogen Fuel Cell, and Aerogel Silica cryo insulation (-92% heat leak).",
   "highlightsVi": [
-    "Blender 4.0.2 GLB Pipeline: 16 chi tiết máy 3D chất lượng cao (2.04 MB), bảo vệ hủy hình học dùng chung sharedBlenderGeo, script blender:bake / blender:watch và dự phòng hình học thủ tục.",
-    "Scrap-CAD UX 1-9: Bàn nâng thủy lực ▲/▼/Cứu hộ, Đấu dây 3D Orb & đảo chiều quay [RMB] + Auto-Rig, Sơn & Hàn sửa mỏi vật liệu, 5 ô dựng nhanh, kéo đùn 1mm, hút mẫu [Q]/MMB và xoay 3 trục.",
-    "Động lực học & Giải thuật: Pacejka 2D & nhiệt lốp, hộp số 6 cấp, khớp bearing mô-tơ hóa, lực đẩy vòi Laval, Mach shock-diamond GLSL, Dormand-Prince 4(5), DLS IK 6-DOF và phổ FFT.",
-    "Hóa học & Vật liệu SI: 68 vật liệu & 58 phản ứng cân bằng, khí thực Peng-Robinson, cân bằng Haber-Bosch Gibbs/Le Chatelier, điện áp Nernst và đệm nhiệt ẩn chuyển pha. (c) 2026 Project Aetherforge."
+    "Blender 4.0.2 3D/VFX Pipeline: 45 file GLB (3.74 MB, max 226.5 KB), bao gồm char_engineer, tool_mechanic_gun góc nhìn thứ nhất và 7 mesh VFX (starburst hàn, shockwave torus, shock diamond, vapor cone).",
+    "Scrap-Mechanic Live Coach [F6]: Thẻ hướng dẫn 6 bước nổi gọn, 1 nút tạo khung xe tập đấu dây trên bàn nâng, chip gán nhanh +5..+9 trong Danh mục [B] và bộ điều khiển tuần tự Khớp Xoay / Piston.",
+    "Động lực học & Công cụ đầy đủ: Cờ-lê động học [1] đẩy/lật xe, gỡ dây khi bấm lại A→B, Undo/Redo khôi phục chi tiết + dây nối, WIG (+35% lực nâng) và phanh tái sinh 72%.",
+    "Hóa học & Năng lượng: Pin nhiên liệu PEM +48 kW sạch, cách nhiệt siêu lạnh Aerogel Silica (-92% bay hơi) và schema v8. Copyright (c) 2026 Project Aetherforge. All Rights Reserved."
   ],
   "highlightsEn": [
-    "Blender 4.0.2 GLB Pipeline: 16 optimized CAD/industrial GLB models (2.04 MB), sharedBlenderGeo disposal protection, blender:bake / blender:watch CLI, and seamless procedural fallback.",
-    "Scrap-CAD UX 1-9: Hydraulic Lift ▲/▼/Rescue, Connect Tool 3D orbs & [RMB] spin reversal + 1-click Auto-Rig, Paint/Weld-Repair fatigue healing, 5 favorite slots, drag-extrude 1mm, [Q]/MMB eyedropper, and 3-axis rotation.",
-    "Physics & Numerical Solvers: 2D Pacejka tire thermodynamics, 6-speed gearbox, motorized rotary bearings, altitude-compensated Laval nozzle thrust, Mach shock-diamond GLSL plumes, Dormand-Prince 4(5), 6-DOF DLS IK, and FFT resonance.",
-    "SI Chemistry & Materials: 68 materials & 58 balanced reactions, Peng-Robinson real-gas EOS, Gibbs/Le Chatelier Haber-Bosch yield, Nernst fuel-cell voltage, and latent-heat phase buffering. (c) 2026 Project Aetherforge."
+    "Blender 4.0.2 3D/VFX Pipeline: 45 GLB assets (3.74 MB, max 226.5 KB) featuring char_engineer, 1st-person tool_mechanic_gun viewmodel, and 7 volumetric VFX meshes (weld starburst, shockwave torus, shock diamond, vapor cone).",
+    "Scrap-Mechanic Live Coach [F6]: Compact 6-step floating coach, 1-click practice chassis spawner on Hydraulic Lift, Catalog [B] +5..+9 quick-assign chips, and Bearing/Piston Sequence Controller.",
+    "Full Tool Loop & Physics: Kinetic Wrench [1] push/unflip impulse, A→B wire connect/disconnect toggle, Undo/Redo restoring deleted parts & wires, Wing-in-Ground-Effect (+35% lift), and 72% Regenerative Braking.",
+    "Cryo & Clean Power: +48 kW PEM Hydrogen Fuel Cell, Aerogel Silica cryo insulation (-92% boil-off), and schema v8. Copyright (c) 2026 Project Aetherforge. All Rights Reserved."
   ]
 }

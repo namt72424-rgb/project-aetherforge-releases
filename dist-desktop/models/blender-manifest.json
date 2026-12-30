@@ -1,8 +1,8 @@
 {
   "blenderVersion": "4.0.2",
-  "modelCount": 16,
-  "totalBytes": 2134524,
-  "totalMB": 2.036,
+  "modelCount": 45,
+  "totalBytes": 3919884,
+  "totalMB": 3.738,
   "models": {
     "ice_engine": {
       "filename": "ice_engine.glb",
@@ -140,7 +140,7 @@
       "childNodes": [],
       "bytes": 124076,
       "sizeKB": 121.17,
-      "sha256": "9c7e28a5174dc2cd9b5d9ebc6173cf93981b25b41b7485e47f34cb514b31ca76",
+      "sha256": "0572252f4443f651f43c2b5148d8e2aea8c11bd8338de24c602ee0407699266b",
       "threeBoundsSize": [
         1.0,
         0.4598,
@@ -198,7 +198,7 @@
       ],
       "bytes": 52696,
       "sizeKB": 51.46,
-      "sha256": "84b173719252b4d60544d729b9cdde4467861ce1889ec40cd2e81068e9392a66",
+      "sha256": "7c996ebb5f79e4814f6e7dfd637b9ae8306643583129c17182706d61d3e025f2",
       "threeBoundsSize": [
         0.6328,
         1.0,
@@ -231,6 +231,416 @@
         1.0,
         0.3469,
         0.7561
+      ]
+    },
+    "gearbox_differential": {
+      "filename": "gearbox_differential.glb",
+      "vertices": 976,
+      "triangles": 1848,
+      "childNodes": [],
+      "bytes": 84680,
+      "sizeKB": 82.7,
+      "sha256": "776e0bef9a9221b209b1b56644287d66da1f026528789862f78682f300f29d5d",
+      "threeBoundsSize": [
+        1.0,
+        0.7083,
+        0.9737
+      ]
+    },
+    "radiator": {
+      "filename": "radiator.glb",
+      "vertices": 912,
+      "triangles": 1720,
+      "childNodes": [],
+      "bytes": 82436,
+      "sizeKB": 80.5,
+      "sha256": "2e1f073531d29c884102df7ed4f36e36096ca4d43e92bded5bedbea3c9304805",
+      "threeBoundsSize": [
+        1.0,
+        0.8036,
+        0.2798
+      ]
+    },
+    "pumpjack": {
+      "filename": "pumpjack.glb",
+      "vertices": 776,
+      "triangles": 1460,
+      "childNodes": [],
+      "bytes": 70604,
+      "sizeKB": 68.95,
+      "sha256": "2deafbddf3615caf5f06c3821c0c67bb83be60c7593272f720bd3671bc7cb514",
+      "threeBoundsSize": [
+        0.4762,
+        0.936,
+        1.0
+      ]
+    },
+    "water_pump": {
+      "filename": "water_pump.glb",
+      "vertices": 1030,
+      "triangles": 1976,
+      "childNodes": [],
+      "bytes": 85912,
+      "sizeKB": 83.9,
+      "sha256": "94f7d188407168331b75d78706f28da62b872bce0673a2f32677b2d29d3298cd",
+      "threeBoundsSize": [
+        0.8908,
+        1.0,
+        0.7736
+      ]
+    },
+    "polymerizer": {
+      "filename": "polymerizer.glb",
+      "vertices": 1512,
+      "triangles": 2972,
+      "childNodes": [],
+      "bytes": 129616,
+      "sizeKB": 126.58,
+      "sha256": "915a4212bfecea5ad87ed08bf9cc75f4aa46062de95590ce7c01a6f14b446fc0",
+      "threeBoundsSize": [
+        0.853,
+        0.9857,
+        1.0
+      ]
+    },
+    "electrolyzer": {
+      "filename": "electrolyzer.glb",
+      "vertices": 1024,
+      "triangles": 1896,
+      "childNodes": [],
+      "bytes": 85432,
+      "sizeKB": 83.43,
+      "sha256": "a7e10854a003083e2a95c92ed05075774b1d880e11a74c99bf7975c8e0758835",
+      "threeBoundsSize": [
+        0.7083,
+        0.8396,
+        1.0
+      ]
+    },
+    "fabricator": {
+      "filename": "fabricator.glb",
+      "vertices": 408,
+      "triangles": 760,
+      "childNodes": [],
+      "bytes": 39724,
+      "sizeKB": 38.79,
+      "sha256": "4508ffc4b1a1a88c6df97401ba1e991eb6e855425ce68d43127be9e313a9bd8b",
+      "threeBoundsSize": [
+        0.97,
+        0.9482,
+        1.0
+      ]
+    },
+    "solar_panel": {
+      "filename": "solar_panel.glb",
+      "vertices": 496,
+      "triangles": 908,
+      "childNodes": [],
+      "bytes": 46820,
+      "sizeKB": 45.72,
+      "sha256": "94ed6297e9532897f134ccf7c432421ca05e3bb769d2099548ebbaddd84b4fd8",
+      "threeBoundsSize": [
+        0.6687,
+        0.0586,
+        1.0
+      ]
+    },
+    "fuel_generator": {
+      "filename": "fuel_generator.glb",
+      "vertices": 704,
+      "triangles": 1340,
+      "childNodes": [],
+      "bytes": 63624,
+      "sizeKB": 62.13,
+      "sha256": "77cc3e2b2a69483949365f3e7ec9ba369f11bcb06f9ce076f77a2abdf52555c3",
+      "threeBoundsSize": [
+        0.7062,
+        0.8337,
+        1.0
+      ]
+    },
+    "steam_turbine": {
+      "filename": "steam_turbine.glb",
+      "vertices": 1308,
+      "triangles": 2580,
+      "childNodes": [],
+      "bytes": 111524,
+      "sizeKB": 108.91,
+      "sha256": "b5e82a87e009d148a273bab74ec2c79c5fc8ca906d1d335d3af19bfadb302a7b",
+      "threeBoundsSize": [
+        0.7725,
+        1.0,
+        0.6784
+      ]
+    },
+    "ventilation_fan": {
+      "filename": "ventilation_fan.glb",
+      "vertices": 530,
+      "triangles": 948,
+      "childNodes": [
+        "rotor"
+      ],
+      "bytes": 49900,
+      "sizeKB": 48.73,
+      "sha256": "d860a86b310542921dd55ca265b1de0092160f0bc46180ec15764cb5138f32c0",
+      "threeBoundsSize": [
+        0.9174,
+        1.0,
+        0.3046
+      ]
+    },
+    "battery_bank": {
+      "filename": "battery_bank.glb",
+      "vertices": 696,
+      "triangles": 1304,
+      "childNodes": [],
+      "bytes": 62420,
+      "sizeKB": 60.96,
+      "sha256": "f7418740f14c91ca557c29a0c175f1844d97b2b59fdc20a81271a2b2ec347b2b",
+      "threeBoundsSize": [
+        0.599,
+        1.0,
+        0.771
+      ]
+    },
+    "ore_radar": {
+      "filename": "ore_radar.glb",
+      "vertices": 572,
+      "triangles": 1064,
+      "childNodes": [
+        "dishPivot"
+      ],
+      "bytes": 51608,
+      "sizeKB": 50.4,
+      "sha256": "0b2027b8cd4ecf5706d0f0679a6c7ccbf3c298834b47eaedb5020d373fc58679",
+      "threeBoundsSize": [
+        0.6505,
+        1.0,
+        0.6839
+      ]
+    },
+    "aero_wing": {
+      "filename": "aero_wing.glb",
+      "vertices": 260,
+      "triangles": 484,
+      "childNodes": [],
+      "bytes": 24368,
+      "sizeKB": 23.8,
+      "sha256": "0585248f99fe0511dd13638066be2b7414413c08f6aed0de3376230b3c66e335",
+      "threeBoundsSize": [
+        1.0,
+        0.1033,
+        0.3832
+      ]
+    },
+    "em_rail_launcher": {
+      "filename": "em_rail_launcher.glb",
+      "vertices": 1328,
+      "triangles": 2584,
+      "childNodes": [],
+      "bytes": 110540,
+      "sizeKB": 107.95,
+      "sha256": "beb04493363e6eb8cc6f9b8c0b21276d2310b2d506ed63a805d8a29d189bc184",
+      "threeBoundsSize": [
+        0.302,
+        0.264,
+        1.0
+      ]
+    },
+    "maglev_rail": {
+      "filename": "maglev_rail.glb",
+      "vertices": 416,
+      "triangles": 760,
+      "childNodes": [],
+      "bytes": 40248,
+      "sizeKB": 39.3,
+      "sha256": "6a7185238f5d7f537b8a99eb79a02bbd755540c85653f5d26b971ead837149bf",
+      "threeBoundsSize": [
+        0.2655,
+        0.1048,
+        1.0
+      ]
+    },
+    "rocket_decoupler": {
+      "filename": "rocket_decoupler.glb",
+      "vertices": 1848,
+      "triangles": 3536,
+      "childNodes": [],
+      "bytes": 154408,
+      "sizeKB": 150.79,
+      "sha256": "3356a8908b60b0947ddd975756f5309b1f6a6e288f1de1dd44f492151cd16d8a",
+      "threeBoundsSize": [
+        1.0,
+        0.3728,
+        1.0
+      ]
+    },
+    "electromagnet_grapple": {
+      "filename": "electromagnet_grapple.glb",
+      "vertices": 880,
+      "triangles": 1716,
+      "childNodes": [],
+      "bytes": 72084,
+      "sizeKB": 70.39,
+      "sha256": "bb5f45e27ae2abf7140082563dc513cccb34cb8a7ea5ffc4780b903211f4bc53",
+      "threeBoundsSize": [
+        1.0,
+        0.643,
+        0.9903
+      ]
+    },
+    "floodlight_lamp": {
+      "filename": "floodlight_lamp.glb",
+      "vertices": 448,
+      "triangles": 828,
+      "childNodes": [],
+      "bytes": 42884,
+      "sizeKB": 41.88,
+      "sha256": "0fe12bd5810eee7ecdd4049c2c22425846f8609b606ac04ed92d5b946320e033",
+      "threeBoundsSize": [
+        1.0,
+        0.6802,
+        0.6349
+      ]
+    },
+    "vfx_shock_diamond": {
+      "filename": "vfx_shock_diamond.glb",
+      "vertices": 642,
+      "triangles": 1104,
+      "childNodes": [],
+      "bytes": 31892,
+      "sizeKB": 31.14,
+      "sha256": "710af08badcc116e3480cd12e5d1d88d51aa25fe727ef4c50b07b6d641b0999a",
+      "threeBoundsSize": [
+        0.7479,
+        1.0,
+        0.7479
+      ]
+    },
+    "vfx_shockwave_torus": {
+      "filename": "vfx_shockwave_torus.glb",
+      "vertices": 231,
+      "triangles": 384,
+      "childNodes": [],
+      "bytes": 12752,
+      "sizeKB": 12.45,
+      "sha256": "5740d5d369988375482b5116c25375dbeb529c1b8226f8b5db3b97b93c2c33d6",
+      "threeBoundsSize": [
+        1.0,
+        0.155,
+        1.0
+      ]
+    },
+    "vfx_weld_starburst": {
+      "filename": "vfx_weld_starburst.glb",
+      "vertices": 238,
+      "triangles": 416,
+      "childNodes": [],
+      "bytes": 30656,
+      "sizeKB": 29.94,
+      "sha256": "485bad9b75e3220a85e635f2cdfeef19d954186417dcacb99b3fbb77db40ecef",
+      "threeBoundsSize": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "vfx_vapor_cone": {
+      "filename": "vfx_vapor_cone.glb",
+      "vertices": 429,
+      "triangles": 768,
+      "childNodes": [],
+      "bytes": 19768,
+      "sizeKB": 19.3,
+      "sha256": "9ff6e681e67ee5d3d62983edd9d22bec59f52c06734ffdcebf8794418bc02bfc",
+      "threeBoundsSize": [
+        1.0,
+        1.0,
+        0.5934
+      ]
+    },
+    "vfx_parachute_canopy": {
+      "filename": "vfx_parachute_canopy.glb",
+      "vertices": 297,
+      "triangles": 512,
+      "childNodes": [],
+      "bytes": 13868,
+      "sizeKB": 13.54,
+      "sha256": "c419a2f4b6d2631809e05d26271700538cadef7f16274249353b0f113fe5a88e",
+      "threeBoundsSize": [
+        1.0,
+        0.5145,
+        1.0
+      ]
+    },
+    "vfx_sonar_dome": {
+      "filename": "vfx_sonar_dome.glb",
+      "vertices": 555,
+      "triangles": 1024,
+      "childNodes": [],
+      "bytes": 31504,
+      "sizeKB": 30.77,
+      "sha256": "d7276c0cf8c54fd6fe85dfebf0f5264f54a1927c2a41828457c5bd92c31bb2ee",
+      "threeBoundsSize": [
+        1.0,
+        0.2358,
+        1.0
+      ]
+    },
+    "vfx_geyser_vent": {
+      "filename": "vfx_geyser_vent.glb",
+      "vertices": 184,
+      "triangles": 308,
+      "childNodes": [],
+      "bytes": 22972,
+      "sizeKB": 22.43,
+      "sha256": "8cf626f62a9db157bb7ceeb5879c90d65922134b897ec6319217092e4e959f44",
+      "threeBoundsSize": [
+        1.0,
+        0.9765,
+        0.9788
+      ]
+    },
+    "char_engineer": {
+      "filename": "char_engineer.glb",
+      "vertices": 1528,
+      "triangles": 2920,
+      "childNodes": [],
+      "bytes": 129292,
+      "sizeKB": 126.26,
+      "sha256": "1c50a3fb52b1170a3cc2b1a580002b0d0aa216b09d6a31a4ee9d770c0588f8a5",
+      "threeBoundsSize": [
+        0.4024,
+        1.0,
+        0.2891
+      ]
+    },
+    "tool_mechanic_gun": {
+      "filename": "tool_mechanic_gun.glb",
+      "vertices": 762,
+      "triangles": 1464,
+      "childNodes": [],
+      "bytes": 65200,
+      "sizeKB": 63.67,
+      "sha256": "d5753f2df627315a48e94e198b2d66d4a2ec3e12d0bb878efab20a1c7b69360f",
+      "threeBoundsSize": [
+        0.2677,
+        0.5424,
+        1.0
+      ]
+    },
+    "env_crystal_cluster": {
+      "filename": "env_crystal_cluster.glb",
+      "vertices": 146,
+      "triangles": 234,
+      "childNodes": [],
+      "bytes": 18624,
+      "sizeKB": 18.19,
+      "sha256": "b0db2234487bb1aea577b2d5094636fb59e1ec7e5ccd633da9fb0901f04f760d",
+      "threeBoundsSize": [
+        0.9704,
+        1.0,
+        0.9831
       ]
     }
   }

@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v*'
+      - 'A*'
   workflow_dispatch:
     inputs:
       tag:
@@ -41,13 +42,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          forbidden="$(find . -not -path './.git/*' -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.map' \))"
+          forbidden="$(find . -not -path './.git/*' -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.map' -o -name '*.py' -o -name '.env*' \))"
           if [ -n "$forbidden" ]; then
-            echo "ERROR: Forbidden TypeScript or sourcemap files detected in binary-only repository:"
+            echo "ERROR: Forbidden source, script, env, or sourcemap files detected in binary-only repository:"
             echo "$forbidden"
             exit 1
           fi
-          echo "Verified: 0 .ts, .tsx, or .map files found."
+          echo "Verified: 0 .ts, .tsx, .map, .py, or .env* files found."
 
       - name: Verify pre-compiled bundle and Tauri config
         shell: bash
@@ -214,12 +215,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
-          name: "PROJECT AETHERFORGE ${{ steps.meta.outputs.tag }} - HYPERFORGE (Full PC Edition)"
+          name: "PROJECT AETHERFORGE A18.36.0 - HYPERFORGE APEX (Full PC Edition)"
           body: |
-            ## PROJECT AETHERFORGE ${{ steps.meta.outputs.tag }} "HYPERFORGE" — Full PC Edition
+            ## PROJECT AETHERFORGE A18.36.0 "HYPERFORGE APEX" (${{ steps.meta.outputs.tag }}) — Full PC Edition
 
             ### English
-            - **Highlights:** 16 Blender 4.0.2 GLB 3D models (`2.036 MB`), Scrap-Mechanic Hotbar `1-9` + `F2-F5` Zen-CAD drawers + 1-click Auto-Rig + `CW/CCW` spin toggle, AgX/CAS/Mach shock-diamond VFX, Dormand-Prince RK45 / 6-DOF SE(3) DLS IK / Radix-2 FFT / Peng-Robinson EOS / Laval nozzle / 2D Pacejka + 6-speed + Miner's fatigue, 68 SI materials & 58 balanced reactions (Gibbs, Le Chatelier, Nernst), `schemaVersion = 7`.
+            - **Highlights:** 45 Blender 4.0.2 GLB 3D models (`3.738 MiB` — 35 parts + 7 sculpted VFX + `char_engineer`, `tool_mechanic_gun`, `env_crystal_cluster`), Scrap-Mechanic Live Coach `[F6]`/`[?]` + 1-click Practice Chassis, 1st-person PBR Multi-Tool + `[1]` Kinetic Wrench + A->B Wire Toggle + Full Delete/Wire Undo/Redo + Bearing/Piston Sequencer + Catalog `[B]` `+5..+9` quick-assign, Wing-in-Ground-Effect (`1.0-1.35x`) + Regenerative Braking (`eta=0.72`) + Cryo Aerogel (`-92%` boil-off) + PEM Fuel Cell (`+48 kW`), 68 SI materials & 58 balanced reactions, `schemaVersion = 8`.
             - **Windows (x64):** `.exe` (NSIS Setup) and `.msi` (Windows Installer).
             - **Linux (x64):** `.AppImage` (portable executable) and `.deb` (Ubuntu/Debian package).
             - **Android / Mobile:** Play the Web Demo mobile touch mode at https://aetherforge-web-demo.pages.dev (native installers target Windows & Linux x64).
@@ -227,7 +228,7 @@ jobs:
             - **License:** Proprietary closed-source software. Binary-only distribution. `Copyright (c) 2026 Project Aetherforge. All Rights Reserved.`
 
             ### Tieng Viet
-            - **Diem moi:** 16 mo hinh 3D Blender 4.0.2 GLB (`2.036 MB`), thanh Scrap-Mechanic Hotbar `1-9` + `F2-F5` Zen-CAD + Auto-Rig 1-click + dao chieu quay `CW/CCW`, VFX AgX/CAS/Mach shock-diamond, Dormand-Prince RK45 / 6-DOF SE(3) DLS IK / Radix-2 FFT / Peng-Robinson / Laval / Pacejka 2D + hop so 6 cap + moi Miner's rule, 68 vat lieu SI & 58 phan ung can bang (Gibbs, Le Chatelier, Nernst), `schemaVersion = 7`.
+            - **Diem moi:** 45 mo hinh 3D Blender 4.0.2 GLB (`3.738 MiB` — 35 linh kien + 7 VFX 3D + `char_engineer`, `tool_mechanic_gun`, `env_crystal_cluster`), Live Coach `[F6]`/`[?]` + Tao Khung Xe Tap Dau Day, Multi-Tool PBR goc nhin thu nhat + Co-le Dong Luc `[1]` + Dau day A->B noi/go + Undo/Redo xoa linh kien/day day du + Bearing/Piston Sequencer + gan nhanh `+5..+9` trong Catalog `[B]`, Wing-in-Ground-Effect (`1.0-1.35x`) + Phanh tai sinh (`eta=0.72`) + Cryo Aerogel (`-92%` bay hoi) + Pin nhien lieu PEM (`+48 kW`), 68 vat lieu SI & 58 phan ung can bang, `schemaVersion = 8`.
             - **Windows (x64):** `.exe` (NSIS Setup) va `.msi` (Windows Installer).
             - **Linux (x64):** `.AppImage` (chay truc tiep khong can cai dat) va `.deb` (goi Ubuntu/Debian).
             - **Android / Di dong:** Trai nghiem ban Web Demo ho tro cam ung tai https://aetherforge-web-demo.pages.dev (bo cai dat native chi ho tro Windows & Linux x64).
