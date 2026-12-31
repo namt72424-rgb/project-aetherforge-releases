@@ -1,24 +1,24 @@
 {
-  "version": "A18.36.0",
-  "semver": "18.36.0",
+  "version": "A18.36.1",
+  "semver": "18.36.1",
   "schemaVersion": 8,
   "releaseDate": "2026-12-30",
   "channel": "stable",
   "edition": "hyperforge-apex",
   "license": "Proprietary - All Rights Reserved (c) 2026 Project Aetherforge",
   "copyright": "Copyright (c) 2026 Project Aetherforge. All Rights Reserved. Proprietary Closed-Source Software.",
-  "notesVi": "Bản A18.36.0 \"HYPERFORGE APEX\" — 45 mô hình 3D Blender 4.0.2 GLB (3.74 MB), góc nhìn thứ nhất Multi-Tool & 7 VFX thể tích, Live Coach Scrap-Mechanic [F6] kèm khung xe tập đấu dây, cờ-lê động học [1], nối/gỡ dây hai chiều & Undo/Redo toàn phần, điều khiển tuần tự Khớp Xoay/Piston, hiệu ứng mặt đất WIG, phanh tái sinh 72%, PEM Fuel Cell +48 kW và cách nhiệt siêu lạnh Aerogel giảm 92% thất thoát nhiệt.",
-  "notesEn": "A18.36.0 \"HYPERFORGE APEX\" — 45 Blender 4.0.2 GLB 3D/VFX models (3.74 MB), 1st-person Multi-Tool viewmodel & 7 volumetric VFX meshes, Scrap-Mechanic Live Coach [F6] with practice chassis spawner, Kinetic Wrench impulse [1], bidirectional wire toggle & full Undo/Redo, Bearing/Piston Sequencer, Wing-in-Ground-Effect, 72% Regenerative Braking, +48 kW PEM Hydrogen Fuel Cell, and Aerogel Silica cryo insulation (-92% heat leak).",
+  "notesVi": "Bản vá A18.36.1 \"HYPERFORGE APEX\" — Tối ưu hiệu năng sau khi spawn xe trên bàn nâng: proxy raycast OBB 12 tam giác vô hình, chia sẻ vật liệu Blender bất biến & đổ bóng chọn lọc (HullPrimary/Rubber), gộp điểm đấu dây Connect Tool thành 4 InstancedMesh (128 cổng), bỏ qua gizmo/hiệu ứng trong depth prepass, throttle hover raycast 15 Hz và tự hạ xuống chế độ Eco khi software renderer hoặc 10 khung đầu > 55 ms.",
+  "notesEn": "A18.36.1 \"HYPERFORGE APEX\" Hotfix — Spawn & viewport performance fix: 12-triangle invisible OBB raycast proxy, shared immutable Blender trim materials & selective shadow casting (HullPrimary/Rubber), Connect Tool port orbs batched into 4 InstancedMeshes (128 ports), depth-prepass exclusion for gizmos/VFX, 15 Hz hover raycast throttling, and fast Eco stall guard for software renderers or slow startup.",
   "highlightsVi": [
-    "Blender 4.0.2 3D/VFX Pipeline: 45 file GLB (3.74 MB, max 226.5 KB), bao gồm char_engineer, tool_mechanic_gun góc nhìn thứ nhất và 7 mesh VFX (starburst hàn, shockwave torus, shock diamond, vapor cone).",
-    "Scrap-Mechanic Live Coach [F6]: Thẻ hướng dẫn 6 bước nổi gọn, 1 nút tạo khung xe tập đấu dây trên bàn nâng, chip gán nhanh +5..+9 trong Danh mục [B] và bộ điều khiển tuần tự Khớp Xoay / Piston.",
-    "Động lực học & Công cụ đầy đủ: Cờ-lê động học [1] đẩy/lật xe, gỡ dây khi bấm lại A→B, Undo/Redo khôi phục chi tiết + dây nối, WIG (+35% lực nâng) và phanh tái sinh 72%.",
-    "Hóa học & Năng lượng: Pin nhiên liệu PEM +48 kW sạch, cách nhiệt siêu lạnh Aerogel Silica (-92% bay hơi) và schema v8. Copyright (c) 2026 Project Aetherforge. All Rights Reserved."
+    "Proxy raycast OBB 12 tam giác vô hình loại bỏ chi phí dò ~26k tam giác Blender mỗi khung hình, kèm throttle hover raycast 15 Hz.",
+    "Vật liệu Blender bất biến chia sẻ trực tiếp (DarkTrim, Chrome, Rubber, Copper, EmissiveGlow), bảo vệ sharedBlenderMat khi giải phóng và chỉ đổ bóng cho HullPrimary & Rubber.",
+    "Điểm đấu dây Connect Tool gộp thành 4 InstancedMesh (tối đa 128 cổng) và loại bỏ gizmo/particles/eventVisuals khỏi depth prepass.",
+    "Tự động chuyển sang chế độ Eco (tắt bloom mặc định) trên SwiftShader/llvmpipe/softpipe/lavapipe hoặc khi 10 khung hình đầu > 55 ms. Giữ schema v8. Copyright (c) 2026 Project Aetherforge. All Rights Reserved."
   ],
   "highlightsEn": [
-    "Blender 4.0.2 3D/VFX Pipeline: 45 GLB assets (3.74 MB, max 226.5 KB) featuring char_engineer, 1st-person tool_mechanic_gun viewmodel, and 7 volumetric VFX meshes (weld starburst, shockwave torus, shock diamond, vapor cone).",
-    "Scrap-Mechanic Live Coach [F6]: Compact 6-step floating coach, 1-click practice chassis spawner on Hydraulic Lift, Catalog [B] +5..+9 quick-assign chips, and Bearing/Piston Sequence Controller.",
-    "Full Tool Loop & Physics: Kinetic Wrench [1] push/unflip impulse, A→B wire connect/disconnect toggle, Undo/Redo restoring deleted parts & wires, Wing-in-Ground-Effect (+35% lift), and 72% Regenerative Braking.",
-    "Cryo & Clean Power: +48 kW PEM Hydrogen Fuel Cell, Aerogel Silica cryo insulation (-92% boil-off), and schema v8. Copyright (c) 2026 Project Aetherforge. All Rights Reserved."
+    "12-triangle invisible OBB raycast proxy removes 60 Hz brute-force raycasting across ~26k Blender triangles, paired with 15 Hz hover raycast throttling.",
+    "Shared immutable Blender trim materials (DarkTrim, Chrome, Rubber, Copper, EmissiveGlow) with sharedBlenderMat disposal protection and selective shadow casting (HullPrimary & Rubber).",
+    "Connect Tool port orbs batched into 4 InstancedMeshes (128 ports max) and gizmos/particles/eventVisuals excluded from the depth prepass.",
+    "Fast Eco stall guard for SwiftShader/llvmpipe/softpipe/lavapipe or > 55 ms startup average, disabling bloom for single-pass rendering. Schema v8 unchanged. Copyright (c) 2026 Project Aetherforge. All Rights Reserved."
   ]
 }

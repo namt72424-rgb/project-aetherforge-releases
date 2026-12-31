@@ -1,6 +1,6 @@
 [package]
 name = "project-aetherforge"
-version = "18.36.0"
+version = "18.36.1"
 description = "PROJECT AETHERFORGE - 1mm Precision Open-World Engineering & Chemical Sandbox"
 authors = ["Aetherforge Engineering Team"]
 edition = "2021"

@@ -1,8 +1,8 @@
-# PROJECT AETHERFORGE A18.36.0 — "HYPERFORGE APEX"
+# PROJECT AETHERFORGE A18.36.1 — "HYPERFORGE APEX"
 
 **Official Binary-Only Distribution / Kho Phân Phối Bản Cài Đặt Chính Thức**
 
-[![Version](https://img.shields.io/badge/release-A18.36.0--HYPERFORGE%20APEX-f59e0b)](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/latest)
+[![Version](https://img.shields.io/badge/release-A18.36.1--HYPERFORGE%20APEX-f59e0b)](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20x64-0ea5e9)](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/latest)
 [![Web Demo](https://img.shields.io/badge/web%20demo-Cloudflare%20Pages-22c55e)](https://aetherforge-web-demo.pages.dev)
 [![License](https://img.shields.io/badge/license-Proprietary%20All%20Rights%20Reserved-ef4444)](./LICENSE)
@@ -15,7 +15,7 @@
 
 ## Quick Links / Liên Kết Nhanh
 
-- **Latest Desktop Releases / Bản Cài Đặt PC Mới Nhất (`v18.36.0`):** https://github.com/namt72424-rgb/project-aetherforge-releases/releases/tag/v18.36.0
+- **Latest Desktop Releases / Bản Cài Đặt PC Mới Nhất (`v18.36.1`):** https://github.com/namt72424-rgb/project-aetherforge-releases/releases/tag/v18.36.1
 - **Live Web Demo (Desktop & Android Touch) / Bản Chơi Thử Trên Web:** https://aetherforge-web-demo.pages.dev
 
 ---
@@ -37,7 +37,8 @@
 
 ## English — Download, Install & Verify
 
-### What's New in A18.36.0 "HYPERFORGE APEX" (SemVer `18.36.0`)
+### What's New in A18.36.1 "HYPERFORGE APEX" (SemVer `18.36.1`)
+- **Hotfix A18.36.1 (HUD Overlap & Post-Spawn Perf):** Fixed HUD overlap across `11/11` desktop (`1280×720`) & `12/12` mobile (`844×390`) states (bottom-left desktop Chat, mobile center corridor + Coach/Inspector/subpill height & width clamps, granular `ScrapHotbar` selectors) and eliminated post-spawn freeze/timeout (`60 FPS` before & after spawn, `311 → 395` drawCalls via 12-tri OBB raycast proxy, shared immutable Blender trim materials, selective shadows, 4 `InstancedMesh` Connect ports, depth-prepass exclusion, `eco` bloom bypass, 15 Hz hover raycast throttle).
 - **45 Blender 4.0.2 `.glb` Models & Sculpted 3D VFX (`3.738 MiB`):** 35 engineering/Scrap-Mechanic parts, 7 sculpted 3D VFX (`vfx_shock_diamond`, `vfx_shockwave_torus`, `vfx_weld_starburst`, `vfx_vapor_cone`, `vfx_parachute_canopy`, `vfx_sonar_dome`, `vfx_geyser_vent`), plus `char_engineer`, `tool_mechanic_gun`, and `env_crystal_cluster` (all `< 240 KiB`, SHA-256 verified, `sharedBlenderGeo` safe).
 - **Scrap-Mechanic Live Coach `[F6]` / `[?]` & Practice Chassis:** Compact 6-step bilingual guide (`7.43%` area) with 1-click **Spawn Practice Chassis** (unwired 4x4 on lift) ready for hands-on wiring or `Auto-Rig`.
 - **Multi-Tool, Kinetic Wrench, Wire Toggle, Full Undo/Redo & Sequencer:** 1st-person PBR `tool_mechanic_gun` viewmodel (6 materials + mode-reactive glow & recoil), `[1]` Kinetic Wrench impulse (`120–4200 N·s`), A→B wire toggle disconnect (`remove_wire`), full delete+wire `Ctrl+Z`/`Ctrl+Y` undo/redo, Bearing/Piston Sequencer (`-180°..+180°`, `1..120 RPM`, Oscillate Loop) inside PLC modal, and Catalog `[B]` `+5..+9` quick-assign chips.
@@ -45,25 +46,25 @@
 - **Expanded SI Chemistry & Solvers:** 68 SI materials, 58 unique balanced reactions, Radix-2 FFT spectrum tab, Peng-Robinson EOS & Haber-Bosch Le Chatelier calculator, AgX/CAS post-processing, and `v1..v7 → v8` automatic save migration.
 
 ### Download & Install — Windows (x64)
-1. Open [Release v18.36.0](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/tag/v18.36.0) and download one of:
-   - **`Project Aetherforge_18.36.0_x64-setup.exe` (NSIS Setup)** — Recommended for standard installation.
-   - **`Project Aetherforge_18.36.0_x64_en-US.msi` (Windows Installer)** — Enterprise / MSI deployment.
+1. Open [Release v18.36.1](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/tag/v18.36.1) and download one of:
+   - **`Project Aetherforge_18.36.1_x64-setup.exe` (NSIS Setup)** — Recommended for standard installation.
+   - **`Project Aetherforge_18.36.1_x64_en-US.msi` (Windows Installer)** — Enterprise / MSI deployment.
 2. Also download **`SHA256SUMS.txt`** from the same release to verify integrity before running.
 3. Launch the installer and follow prompts (WebView2 Runtime is installed automatically if missing).
 
 ### Download & Install — Linux (x64)
-1. Open [Release v18.36.0](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/tag/v18.36.0) and download one of:
+1. Open [Release v18.36.1](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/tag/v18.36.1) and download one of:
    - **`*.AppImage`** — Portable single-file executable (no root required).
    - **`*.deb`** — Native Debian / Ubuntu package (requires `libwebkit2gtk-4.1-0` and `libgtk-3-0`).
 2. Also download **`SHA256SUMS.txt`** from the same release.
 3. Run:
    ```bash
    # AppImage
-   chmod +x ./Project\ Aetherforge_18.36.0_amd64.AppImage
-   ./Project\ Aetherforge_18.36.0_amd64.AppImage
+   chmod +x ./Project\ Aetherforge_18.36.1_amd64.AppImage
+   ./Project\ Aetherforge_18.36.1_amd64.AppImage
 
    # Debian / Ubuntu (.deb)
-   sudo apt install ./Project\ Aetherforge_18.36.0_amd64.deb
+   sudo apt install ./Project\ Aetherforge_18.36.1_amd64.deb
    ```
 
 ### Android & Mobile Devices
@@ -73,7 +74,7 @@ Native installers currently target **Windows x64** and **Linux x64** only. **And
 
 **Windows (PowerShell):**
 ```powershell
-$file = "Project Aetherforge_18.36.0_x64-setup.exe"
+$file = "Project Aetherforge_18.36.1_x64-setup.exe"
 $actual = (Get-FileHash -Path $file -Algorithm SHA256).Hash.ToLower()
 Write-Host "Actual SHA256: $actual"
 Select-String -Path .\SHA256SUMS.txt -SimpleMatch $file
@@ -93,7 +94,8 @@ sha256sum -c --ignore-missing SHA256SUMS.txt
 
 ## Tiếng Việt — Tải Xuống, Cài Đặt & Xác Minh
 
-### Điểm Mới Trong A18.36.0 "HYPERFORGE APEX" (SemVer `18.36.0`)
+### Điểm Mới Trong A18.36.1 "HYPERFORGE APEX" (SemVer `18.36.1`)
+- **Bản vá nóng A18.36.1 (Chồng lấn HUD & Hiệu năng hậu-spawn):** Triệt tiêu chồng lấn HUD trên `11/11` trạng thái desktop (`1280×720`) & `12/12` trạng thái mobile (`844×390`) (nút Chat góc dưới-trái desktop, hành lang giữa mobile + giới hạn Coach/Inspector/subpill, selector chi tiết cho `ScrapHotbar`) và khắc phục đứng/timeout sau khi spawn (`60 FPS` trước & sau spawn, `311 → 395` drawCalls nhờ proxy raycast OBB 12 tam giác, dùng chung vật liệu Blender bất biến, đổ bóng chọn lọc, 4 `InstancedMesh` cổng Connect, loại khỏi depth-prepass, tắt bloom mức `eco`, giới hạn hover raycast 15 Hz).
 - **45 Mô Hình Blender 4.0.2 `.glb` & VFX 3D (`3.738 MiB`):** 35 linh kiện, 7 VFX khối 3D (`shock_diamond`, `shockwave_torus`, `weld_starburst`, `vapor_cone`, `parachute_canopy`, `sonar_dome`, `geyser_vent`) cùng `char_engineer`, `tool_mechanic_gun`, `env_crystal_cluster` (SHA-256 khớp 45/45, `< 240 KiB` mỗi tệp).
 - **Live Coach `[F6]` / `[?]` & Khung Xe Tập Đấu Dây:** 6 bước tương tác (`7.43%` màn hình) + nút 1-click **Tạo Khung Xe Tập Đấu Dây** để luyện nối dây / `Auto-Rig`.
 - **Multi-Tool, Cờ-lê Động Lực, Gỡ Dây, Undo/Redo Đầy Đủ & Sequencer:** Súng đa năng `tool_mechanic_gun` PBR 6 vật liệu (có phản hồi giật recoil), Cờ-lê `[1]` đẩy xung lực `120–4200 N·s`, đấu dây A→B nối/gỡ, hoàn tác xóa linh kiện + dây đi kèm, Bearing/Piston Sequencer trong modal PLC, và gán nhanh `+5..+9` từ Catalog `[B]`.
@@ -101,7 +103,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt
 - **Hóa Học SI & Bộ Giải Số:** 68 vật liệu SI, 58 phản ứng cân bằng độc nhất, tab Phổ FFT Radix-2, máy tính Peng-Robinson & Haber-Bosch, hậu kỳ AgX/CAS, tự nâng cấp save `v1..v7 → v8`.
 
 ### Tải Xuống & Cài Đặt
-- **Windows (x64):** Tải `Project Aetherforge_18.36.0_x64-setup.exe` (hoặc `.msi`) + `SHA256SUMS.txt` tại [Release v18.36.0](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/tag/v18.36.0). Kiểm tra mã băm bằng `Get-FileHash`, sau đó chạy cài đặt (chọn *More info → Run anyway* nếu SmartScreen cảnh báo bản chưa ký số).
+- **Windows (x64):** Tải `Project Aetherforge_18.36.1_x64-setup.exe` (hoặc `.msi`) + `SHA256SUMS.txt` tại [Release v18.36.1](https://github.com/namt72424-rgb/project-aetherforge-releases/releases/tag/v18.36.1). Kiểm tra mã băm bằng `Get-FileHash`, sau đó chạy cài đặt (chọn *More info → Run anyway* nếu SmartScreen cảnh báo bản chưa ký số).
 - **Linux (x64):** Tải `.AppImage` hoặc `.deb` + `SHA256SUMS.txt`, xác minh bằng `sha256sum -c --ignore-missing SHA256SUMS.txt`.
 - **Android / Di động:** Chơi bản Web Demo hỗ trợ cảm ứng tại https://aetherforge-web-demo.pages.dev.
 
