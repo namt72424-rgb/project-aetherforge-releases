@@ -4,9 +4,9 @@
   "version": "18.36.2",
   "identifier": "com.aetherforge.sandbox",
   "build": {
-    "beforeDevCommand": "npm run dev:full",
+    "beforeDevCommand": "",
     "devUrl": "http://localhost:5173",
-    "beforeBuildCommand": "npm run build:desktop-web",
+    "beforeBuildCommand": "",
     "frontendDist": "../dist-desktop"
   },
   "app": {
@@ -28,7 +28,12 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["msi", "nsis", "deb", "appimage"],
+    "targets": [
+      "msi",
+      "nsis",
+      "deb",
+      "appimage"
+    ],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -42,7 +47,10 @@
     },
     "linux": {
       "deb": {
-        "depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0"]
+        "depends": [
+          "libwebkit2gtk-4.1-0",
+          "libgtk-3-0"
+        ]
       }
     }
   }
