@@ -13,7 +13,7 @@ on:
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: publish-installers-${{ github.ref }}
@@ -58,6 +58,17 @@ jobs:
             echo "ERROR: Missing pre-compiled dist-desktop/index.html bundle."
             exit 1
           }
+          if grep -rnI "__AETHERFORGE_DEBUG__" dist-desktop/ >/dev/null 2>&1; then
+            echo "ERROR: Found __AETHERFORGE_DEBUG__ reference(s) in dist-desktop/."
+            grep -rnI "__AETHERFORGE_DEBUG__" dist-desktop/ | head -n 20
+            exit 1
+          fi
+          if grep -rnI "sourceMappingURL" dist-desktop/ >/dev/null 2>&1; then
+            echo "ERROR: Found sourceMappingURL reference(s) in dist-desktop/."
+            grep -rnI "sourceMappingURL" dist-desktop/ | head -n 20
+            exit 1
+          fi
+          echo "Verified: 0 __AETHERFORGE_DEBUG__ and 0 sourceMappingURL occurrences in dist-desktop/."
           test -f src-tauri/tauri.conf.json || {
             echo "ERROR: Missing src-tauri/tauri.conf.json."
             exit 1
@@ -184,6 +195,10 @@ jobs:
             VERSION="$(python3 -c "import json; print(json.load(open('src-tauri/tauri.conf.json'))['version'])")"
             RELEASE_TAG="v${VERSION}"
           fi
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9._-]+)?$ ]]; then
+            echo "ERROR: Invalid RELEASE_TAG format: ${RELEASE_TAG}" >&2
+            exit 1
+          fi
           echo "tag=${RELEASE_TAG}" >> "$GITHUB_OUTPUT"
           echo "Publishing release tag: ${RELEASE_TAG}"
 
@@ -215,13 +230,13 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
-          name: "PROJECT AETHERFORGE A18.36.1 - HYPERFORGE APEX Hotfix (Full PC Edition)"
+          name: "PROJECT AETHERFORGE A18.36.2 - HYPERFORGE APEX Security Hardening (Full PC Edition)"
           body: |
-            ## PROJECT AETHERFORGE A18.36.1 "HYPERFORGE APEX" Hotfix (${{ steps.meta.outputs.tag }}) — Full PC Edition
+            ## PROJECT AETHERFORGE A18.36.2 "HYPERFORGE APEX" Security Hardening (${{ steps.meta.outputs.tag }}) — Full PC Edition
 
             ### English
-            - **Hotfix A18.36.1:** Fixed HUD overlap across `11/11` desktop (`1280×720`, `253.8px` Chat↔Auto-Rig clearance) & `12/12` mobile (`844×390`) states, and fixed the post-spawn GPU/SwiftShader stall (`2,028 ms → 131.1 ms/frame`, `15.5×` faster, zero spawn FPS drop, screenshots `3.24 s` desktop / `1.92 s` mobile, `0` console errors) via software MSAA-off, deduplicated sun light, branchless `skyMatEco`/`oceanMatEco`, idle light/particle culling, software Lambert terrain/props (real GPUs keep full PBR), 12-tri OBB raycast proxy, `sharedBlenderMat`, 4 `InstancedMesh` Connect ports, `68 m` Eco prop culling, Eco `backdrop-filter` off, end-of-loop `rAF` yield, and truthful `wallDt` FPS reporting.
-            - **Highlights:** 45 Blender 4.0.2 GLB 3D models (`3.738 MiB` — 35 parts + 7 sculpted VFX + `char_engineer`, `tool_mechanic_gun`, `env_crystal_cluster`), Scrap-Mechanic Live Coach `[F6]`/`[?]` + 1-click Practice Chassis, 1st-person PBR Multi-Tool + `[1]` Kinetic Wrench + A->B Wire Toggle + Full Delete/Wire Undo/Redo + Bearing/Piston Sequencer + Catalog `[B]` `+5..+9` quick-assign, Wing-in-Ground-Effect (`1.0-1.35x`) + Regenerative Braking (`eta=0.72`) + Cryo Aerogel (`-92%` boil-off) + PEM Fuel Cell (`+48 kW`), 68 SI materials & 58 balanced reactions, `schemaVersion = 8`.
+            - **Security Hardening A18.36.2:** Enabled Layer-3 JavaScript obfuscation on **both** `dist-desktop` and `dist-web-demo` production builds (`aetherforgeAppObfuscatorPlugin`), hardened CSP (`script-src 'self' 'wasm-unsafe-eval'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`) + HSTS/COOP/CORP/`X-Permitted-Cross-Domain-Policies` headers, hardened LAN relay (`maxPayload: 2 MiB`, `MAX_PEERS = 32`, `MAX_ROOMS = 16`, strict origin allowlist, no wildcard CORS), patched `minimatch` (`^11.0.33`, `0` npm audit vulnerabilities), scoped GitHub Actions to least-privilege `contents: read` with `RELEASE_TAG` validation, added pre-commit secret scanning in `deploy-all.sh`, and added CI assertions ensuring `0` `__AETHERFORGE_DEBUG__` and `0` `sourceMappingURL` occurrences in `dist-desktop/`. `schemaVersion = 8` unchanged.
+            - **Highlights:** Includes all A18.36.1 HUD overlap (`23/23` states) & post-spawn GPU/SwiftShader fixes (`2,028 ms → 131.1 ms/frame`, `15.5×` faster), 45 Blender 4.0.2 GLB 3D models (`3.738 MiB`), Scrap-Mechanic Live Coach `[F6]`/`[?]` + Practice Chassis, 1st-person PBR Multi-Tool + `[1]` Kinetic Wrench + A->B Wire Toggle + Full Undo/Redo + Sequencer, Wing-in-Ground-Effect + Regenerative Braking (`eta=0.72`) + Cryo Aerogel + PEM Fuel Cell (`+48 kW`), 68 SI materials & 58 balanced reactions.
             - **Windows (x64):** `.exe` (NSIS Setup) and `.msi` (Windows Installer).
             - **Linux (x64):** `.AppImage` (portable executable) and `.deb` (Ubuntu/Debian package).
             - **Android / Mobile:** Play the Web Demo mobile touch mode at https://aetherforge-web-demo.pages.dev (native installers target Windows & Linux x64).
@@ -229,8 +244,8 @@ jobs:
             - **License:** Proprietary closed-source software. Binary-only distribution. `Copyright (c) 2026 Project Aetherforge. All Rights Reserved.`
 
             ### Tieng Viet
-            - **Ban va nong A18.36.1:** Triet tieu chong lan HUD tren `11/11` trang thai desktop (`1280×720`, cach Auto-Rig `253.8px`) & `12/12` mobile (`844×390`), va sua tan goc nghen GPU/SwiftShader hau-spawn (`2,028 ms → 131.1 ms/frame`, nhanh hon `15.5×`, khong tut FPS khi spawn, chup anh `3.24 s` desktop / `1.92 s` mobile, `0` loi console) qua tat MSAA 4× tren software WebGL, gop `DirectionalLight` trung, tach shader `skyMatEco`/`oceanMatEco` khong re nhanh, an den/particle nhan roi, Lambert cho dia hinh/prop tren software renderer (GPU thuc giu PBR day du), proxy raycast OBB 12 tam giac, `sharedBlenderMat`, 4 `InstancedMesh` cong Connect, cat prop `>68m` o Eco, tat `backdrop-filter` o Eco, lich `rAF` cuoi vong lap va do FPS thuc theo `wallDt`.
-            - **Diem moi:** 45 mo hinh 3D Blender 4.0.2 GLB (`3.738 MiB` — 35 linh kien + 7 VFX 3D + `char_engineer`, `tool_mechanic_gun`, `env_crystal_cluster`), Live Coach `[F6]`/`[?]` + Tao Khung Xe Tap Dau Day, Multi-Tool PBR goc nhin thu nhat + Co-le Dong Luc `[1]` + Dau day A->B noi/go + Undo/Redo xoa linh kien/day day du + Bearing/Piston Sequencer + gan nhanh `+5..+9` trong Catalog `[B]`, Wing-in-Ground-Effect (`1.0-1.35x`) + Phanh tai sinh (`eta=0.72`) + Cryo Aerogel (`-92%` bay hoi) + Pin nhien lieu PEM (`+48 kW`), 68 vat lieu SI & 58 phan ung can bang, `schemaVersion = 8`.
+            - **Tang cuong bao mat A18.36.2:** Bat lam roi ma Layer-3 cho **ca hai** ban build `dist-desktop` va `dist-web-demo` (`aetherforgeAppObfuscatorPlugin`), siet chat CSP (`script-src 'self' 'wasm-unsafe-eval'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`) + HSTS/COOP/CORP/`X-Permitted-Cross-Domain-Policies`, bao ve LAN relay (`maxPayload: 2 MiB`, `MAX_PEERS = 32`, `MAX_ROOMS = 16`, danh sach origin tin cay, khong wildcard CORS), va loi bao mat `minimatch` (`^11.0.33`, `0` lo hong `npm audit`), gioi han quyen GitHub Actions `contents: read` kem kiem tra `RELEASE_TAG`, quet secret truoc commit trong `deploy-all.sh`, va CI assert `0` `__AETHERFORGE_DEBUG__` & `0` `sourceMappingURL` trong `dist-desktop/`. Giu nguyen `schemaVersion = 8`.
+            - **Diem moi:** Giu nguyen toan bo ban va A18.36.1 (triet tieu chong lan HUD `23/23` trang thai & tang toc GPU/SwiftShader hau-spawn `2,028 ms → 131.1 ms/frame`, `15.5×`), 45 mo hinh 3D Blender 4.0.2 GLB (`3.738 MiB`), Live Coach `[F6]`/`[?]` + Khung Xe Tap Dau Day, Multi-Tool PBR + Co-le `[1]` + Dau day A->B noi/go + Undo/Redo day du + Sequencer, Wing-in-Ground-Effect + Phanh tai sinh (`eta=0.72`) + Cryo Aerogel + Pin nhien lieu PEM (`+48 kW`), 68 vat lieu SI & 58 phan ung can bang.
             - **Windows (x64):** `.exe` (NSIS Setup) va `.msi` (Windows Installer).
             - **Linux (x64):** `.AppImage` (chay truc tiep khong can cai dat) va `.deb` (goi Ubuntu/Debian).
             - **Android / Di dong:** Trai nghiem ban Web Demo ho tro cam ung tai https://aetherforge-web-demo.pages.dev (bo cai dat native chi ho tro Windows & Linux x64).

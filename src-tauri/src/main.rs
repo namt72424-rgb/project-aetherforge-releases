@@ -12,9 +12,9 @@ use sha1::{Digest, Sha1};
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::io::{Read, Write};
-use std::net::{TcpListener, TcpStream, UdpSocket};
-use std::path::{Component, Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::net::{Ipv4Addr, TcpListener, TcpStream, UdpSocket};
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::thread;
 use std::time::{Duration, SystemTime};
@@ -22,13 +22,47 @@ use std::time::{Duration, SystemTime};
 const WS_MAGIC_GUID: &str = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
 const DEFAULT_LAN_PORT: u16 = 5174;
 const MAX_HTTP_HEADER_BYTES: usize = 16 * 1024;
-const MAX_WS_PAYLOAD_BYTES: usize = 8 * 1024 * 1024;
+const MAX_WS_PAYLOAD_BYTES: usize = 2 * 1024 * 1024;
+const MAX_ACTIVE_LAN_PEERS: usize = 32;
+const MAX_LAN_ROOMS: usize = 16;
+const MAX_WORLD_ARCHIVE_BYTES: usize = 32 * 1024 * 1024;
+const MAX_DECOMPRESSED_WORLD_BYTES: usize = 64 * 1024 * 1024;
+const MAX_BLUEPRINT_BYTES: usize = 8 * 1024 * 1024;
 const MAX_SLOT_ID_LEN: usize = 64;
 const MAX_ROOM_LEN: usize = 24;
 
 static LAN_SERVER_STATE: OnceLock<Mutex<Option<(u16, String)>>> = OnceLock::new();
 static NEXT_PEER_ID: AtomicU64 = AtomicU64::new(1);
 static NEXT_TMP_ID: AtomicU64 = AtomicU64::new(1);
+static ACTIVE_LAN_PEERS: AtomicUsize = AtomicUsize::new(0);
+
+struct ActivePeerGuard;
+
+impl ActivePeerGuard {
+    fn try_acquire() -> Option<Self> {
+        let mut current = ACTIVE_LAN_PEERS.load(Ordering::Relaxed);
+        loop {
+            if current >= MAX_ACTIVE_LAN_PEERS {
+                return None;
+            }
+            match ACTIVE_LAN_PEERS.compare_exchange_weak(
+                current,
+                current + 1,
+                Ordering::AcqRel,
+                Ordering::Relaxed,
+            ) {
+                Ok(_) => return Some(Self),
+                Err(actual) => current = actual,
+            }
+        }
+    }
+}
+
+impl Drop for ActivePeerGuard {
+    fn drop(&mut self) {
+        ACTIVE_LAN_PEERS.fetch_sub(1, Ordering::AcqRel);
+    }
+}
 
 #[derive(Debug, Clone, Serialize)]
 pub struct SystemSpecs {
@@ -146,20 +180,6 @@ fn sanitize_blueprint_filename(raw: &str) -> Result<String, String> {
     Ok(cleaned)
 }
 
-fn validate_safe_disk_path(raw: &str) -> Result<PathBuf, String> {
-    let trimmed = raw.trim();
-    if trimmed.is_empty() {
-        return Err("File path must not be empty".to_string());
-    }
-    let path = PathBuf::from(trimmed);
-    for component in path.components() {
-        if matches!(component, Component::ParentDir) {
-            return Err("Path traversal ('..') is not allowed".to_string());
-        }
-    }
-    Ok(path)
-}
-
 fn atomic_write_bytes(target: &Path, bytes: &[u8]) -> Result<(), String> {
     let parent = target
         .parent()
@@ -190,22 +210,38 @@ fn gzip_compress(text: &str) -> Result<Vec<u8>, String> {
 }
 
 fn gzip_decompress(bytes: &[u8]) -> Result<String, String> {
-    let mut decoder = GzDecoder::new(bytes);
-    let mut out = String::new();
-    decoder
-        .read_to_string(&mut out)
+    let decoder = GzDecoder::new(bytes);
+    let mut limited = decoder.take((MAX_DECOMPRESSED_WORLD_BYTES + 1) as u64);
+    let mut out = Vec::new();
+    limited
+        .read_to_end(&mut out)
         .map_err(|e| format!("Gzip decompression error: {e}"))?;
-    Ok(out)
+    if out.len() > MAX_DECOMPRESSED_WORLD_BYTES {
+        return Err("Decompressed world exceeds maximum allowed size".to_string());
+    }
+    String::from_utf8(out).map_err(|e| format!("World data is not valid UTF-8: {e}"))
 }
 
 fn read_world_slot_from_dir(dir: &Path, slot_id: &str) -> Result<Option<String>, String> {
     let gz_path = dir.join(format!("{slot_id}.aetherworld.gz"));
     if gz_path.is_file() {
+        let len = fs::metadata(&gz_path)
+            .map(|m| m.len())
+            .map_err(|e| format!("Failed to stat world archive: {e}"))?;
+        if len > MAX_WORLD_ARCHIVE_BYTES as u64 {
+            return Err("World archive exceeds maximum allowed size".to_string());
+        }
         let bytes = fs::read(&gz_path).map_err(|e| format!("Failed to read world archive: {e}"))?;
         return gzip_decompress(&bytes).map(Some);
     }
     let json_path = dir.join(format!("{slot_id}.json"));
     if json_path.is_file() {
+        let len = fs::metadata(&json_path)
+            .map(|m| m.len())
+            .map_err(|e| format!("Failed to stat world json: {e}"))?;
+        if len > MAX_DECOMPRESSED_WORLD_BYTES as u64 {
+            return Err("World JSON exceeds maximum allowed size".to_string());
+        }
         let text =
             fs::read_to_string(&json_path).map_err(|e| format!("Failed to read world json: {e}"))?;
         return Ok(Some(text));
@@ -445,13 +481,135 @@ fn read_ws_frame(conn: &mut BufferedConn) -> std::io::Result<Option<WsFrame>> {
 type PeerWriter = Arc<Mutex<TcpStream>>;
 type RoomMap = HashMap<String, Vec<(u64, PeerWriter)>>;
 
-fn add_peer_to_room(rooms: &Arc<Mutex<RoomMap>>, room: &str, peer_id: u64, writer: PeerWriter) {
-    if let Ok(mut guard) = rooms.lock() {
-        guard
-            .entry(room.to_string())
-            .or_default()
-            .push((peer_id, writer));
+fn is_private_or_loopback_ipv4(addr: Ipv4Addr) -> bool {
+    let [a, b, _, _] = addr.octets();
+    addr == Ipv4Addr::LOCALHOST
+        || a == 10
+        || (a == 192 && b == 168)
+        || (a == 172 && (16..=31).contains(&b))
+}
+
+fn is_valid_port_str(port_str: &str) -> bool {
+    !port_str.is_empty()
+        && !port_str.starts_with('0')
+        && port_str.bytes().all(|b| b.is_ascii_digit())
+        && port_str.parse::<u16>().map(|p| p > 0).unwrap_or(false)
+}
+
+fn is_trusted_lan_origin(origin: Option<&str>) -> bool {
+    let raw = match origin {
+        None => return true,
+        Some(value) => value,
+    };
+    if raw.is_empty() || raw.trim() != raw {
+        return false;
     }
+    if raw.eq_ignore_ascii_case("null")
+        || raw.eq_ignore_ascii_case("tauri://localhost")
+        || raw.eq_ignore_ascii_case("http://tauri.localhost")
+        || raw.eq_ignore_ascii_case("https://tauri.localhost")
+        || raw.eq_ignore_ascii_case("https://aetherforge-web-demo.pages.dev")
+    {
+        return true;
+    }
+
+    let (scheme, authority) = match raw.split_once("://") {
+        Some(pair) => pair,
+        None => return false,
+    };
+    if !scheme.eq_ignore_ascii_case("http") && !scheme.eq_ignore_ascii_case("https") {
+        return false;
+    }
+    if authority.is_empty()
+        || authority.bytes().any(|b| {
+            matches!(b, b'/' | b'?' | b'#' | b'@' | b'\\' | b' ' | b'\t')
+                || b < 0x20
+                || b == 0x7f
+        })
+    {
+        return false;
+    }
+
+    if authority.starts_with('[') {
+        let close_idx = match authority.find(']') {
+            Some(idx) => idx,
+            None => return false,
+        };
+        let host = &authority[..=close_idx];
+        let rest = &authority[close_idx + 1..];
+        if host != "[::1]" {
+            return false;
+        }
+        return rest.is_empty() || rest.strip_prefix(':').map(is_valid_port_str).unwrap_or(false);
+    }
+
+    let host = match authority.split_once(':') {
+        Some((h, port_str)) => {
+            if port_str.contains(':') || !is_valid_port_str(port_str) {
+                return false;
+            }
+            h
+        }
+        None => authority,
+    };
+
+    if host.eq_ignore_ascii_case("localhost") {
+        return true;
+    }
+    host.parse::<Ipv4Addr>()
+        .map(is_private_or_loopback_ipv4)
+        .unwrap_or(false)
+}
+
+fn add_peer_to_room(
+    rooms: &Arc<Mutex<RoomMap>>,
+    room: &str,
+    peer_id: u64,
+    writer: PeerWriter,
+) -> bool {
+    let Ok(mut guard) = rooms.lock() else {
+        return false;
+    };
+    if !guard.contains_key(room) && guard.len() >= MAX_LAN_ROOMS {
+        return false;
+    }
+    guard
+        .entry(room.to_string())
+        .or_default()
+        .push((peer_id, writer));
+    true
+}
+
+fn move_peer_to_room(
+    rooms: &Arc<Mutex<RoomMap>>,
+    from_room: &str,
+    to_room: &str,
+    peer_id: u64,
+    writer: &PeerWriter,
+) -> bool {
+    let Ok(mut guard) = rooms.lock() else {
+        return false;
+    };
+    if !guard.contains_key(to_room) {
+        let frees_slot = guard
+            .get(from_room)
+            .map(|list| list.len() == 1 && list.iter().any(|(id, _)| *id == peer_id))
+            .unwrap_or(false);
+        if !frees_slot && guard.len() >= MAX_LAN_ROOMS {
+            return false;
+        }
+    }
+    if let Some(list) = guard.get_mut(from_room) {
+        list.retain(|(id, _)| *id != peer_id);
+        if list.is_empty() {
+            guard.remove(from_room);
+        }
+    }
+    guard
+        .entry(to_room.to_string())
+        .or_default()
+        .push((peer_id, Arc::clone(writer)));
+    true
 }
 
 fn remove_peer_from_room(rooms: &Arc<Mutex<RoomMap>>, room: &str, peer_id: u64) {
@@ -462,6 +620,19 @@ fn remove_peer_from_room(rooms: &Arc<Mutex<RoomMap>>, room: &str, peer_id: u64) 
                 guard.remove(room);
             }
         }
+    }
+}
+
+struct PeerSessionGuard {
+    rooms: Arc<Mutex<RoomMap>>,
+    peer_id: u64,
+    room: String,
+    _active_slot: ActivePeerGuard,
+}
+
+impl Drop for PeerSessionGuard {
+    fn drop(&mut self) {
+        remove_peer_from_room(&self.rooms, &self.room, self.peer_id);
     }
 }
 
@@ -554,19 +725,44 @@ fn handle_lan_client(stream: TcpStream, port: u16, rooms: Arc<Mutex<RoomMap>>) {
     let pathname = raw_target.split('?').next().unwrap_or("/");
 
     let mut headers = HashMap::new();
+    let mut duplicate_origin = false;
     for line in lines {
         if let Some((k, v)) = line.split_once(':') {
-            headers.insert(k.trim().to_ascii_lowercase(), v.trim().to_string());
+            let key = k.trim().to_ascii_lowercase();
+            let val = v.trim().to_string();
+            if key == "origin" && headers.contains_key("origin") {
+                duplicate_origin = true;
+            }
+            headers.insert(key, val);
         }
     }
+    let origin = headers.get("origin").map(String::as_str);
+    let origin_ok = !duplicate_origin && is_trusted_lan_origin(origin);
 
     if pathname == "/aether-lan-info" {
+        if !origin_ok {
+            send_http_response(
+                &mut conn.stream,
+                "403 Forbidden",
+                "application/json; charset=utf-8",
+                "Cache-Control: no-store\r\n",
+                br#"{"error":"Forbidden origin"}"#,
+            );
+            return;
+        }
+        let cors_header = match origin {
+            Some(orig) => format!("Access-Control-Allow-Origin: {orig}\r\nVary: Origin\r\n"),
+            None => String::new(),
+        };
         if method == "OPTIONS" {
+            let extra = format!(
+                "{cors_header}Access-Control-Allow-Methods: GET, OPTIONS\r\nCache-Control: no-store\r\n"
+            );
             send_http_response(
                 &mut conn.stream,
                 "204 No Content",
                 "text/plain",
-                "Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, OPTIONS\r\nCache-Control: no-store\r\n",
+                &extra,
                 b"",
             );
             return;
@@ -577,11 +773,12 @@ fn handle_lan_client(stream: TcpStream, port: u16, rooms: Arc<Mutex<RoomMap>>) {
                 "port": port,
             })
             .to_string();
+            let extra = format!("{cors_header}Cache-Control: no-store\r\n");
             send_http_response(
                 &mut conn.stream,
                 "200 OK",
                 "application/json; charset=utf-8",
-                "Access-Control-Allow-Origin: *\r\nCache-Control: no-store\r\n",
+                &extra,
                 payload.as_bytes(),
             );
             return;
@@ -595,7 +792,45 @@ fn handle_lan_client(stream: TcpStream, port: u16, rooms: Arc<Mutex<RoomMap>>) {
     let ws_key = headers.get("sec-websocket-key").cloned();
 
     if method == "GET" && pathname.starts_with("/aether-lan") && is_upgrade {
+        if !origin_ok {
+            send_http_response(
+                &mut conn.stream,
+                "403 Forbidden",
+                "application/json; charset=utf-8",
+                "Cache-Control: no-store\r\n",
+                br#"{"error":"Forbidden origin"}"#,
+            );
+            return;
+        }
         if let Some(key) = ws_key {
+            let active_slot = match ActivePeerGuard::try_acquire() {
+                Some(guard) => guard,
+                None => {
+                    send_http_response(
+                        &mut conn.stream,
+                        "503 Service Unavailable",
+                        "application/json; charset=utf-8",
+                        "Cache-Control: no-store\r\n",
+                        br#"{"error":"LAN relay peer limit reached"}"#,
+                    );
+                    return;
+                }
+            };
+            let room_available = rooms
+                .lock()
+                .map(|guard| guard.contains_key("DEFAULT") || guard.len() < MAX_LAN_ROOMS)
+                .unwrap_or(false);
+            if !room_available {
+                send_http_response(
+                    &mut conn.stream,
+                    "503 Service Unavailable",
+                    "application/json; charset=utf-8",
+                    "Cache-Control: no-store\r\n",
+                    br#"{"error":"LAN relay room limit reached"}"#,
+                );
+                return;
+            }
+
             let accept = compute_ws_accept(&key);
             let handshake = format!(
                 "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: {accept}\r\n\r\n"
@@ -604,15 +839,28 @@ fn handle_lan_client(stream: TcpStream, port: u16, rooms: Arc<Mutex<RoomMap>>) {
                 return;
             }
 
-            let _ = conn.stream.set_read_timeout(None);
+            let _ = conn.stream.set_read_timeout(Some(Duration::from_secs(120)));
             let writer_stream = match conn.stream.try_clone() {
                 Ok(cloned) => cloned,
                 Err(_) => return,
             };
             let writer = Arc::new(Mutex::new(writer_stream));
             let peer_id = NEXT_PEER_ID.fetch_add(1, Ordering::Relaxed);
-            let mut current_room = "DEFAULT".to_string();
-            add_peer_to_room(&rooms, &current_room, peer_id, Arc::clone(&writer));
+            if !add_peer_to_room(&rooms, "DEFAULT", peer_id, Arc::clone(&writer)) {
+                let close_frame = encode_ws_frame(0x8, &[]);
+                if let Ok(mut w) = writer.lock() {
+                    let _ = w.write_all(&close_frame);
+                    let _ = w.flush();
+                }
+                return;
+            }
+
+            let mut session = PeerSessionGuard {
+                rooms: Arc::clone(&rooms),
+                peer_id,
+                room: "DEFAULT".to_string(),
+                _active_slot: active_slot,
+            };
 
             let mut frag_opcode: Option<u8> = None;
             let mut frag_buf: Vec<u8> = Vec::new();
@@ -676,26 +924,29 @@ fn handle_lan_client(stream: TcpStream, port: u16, rooms: Arc<Mutex<RoomMap>>) {
                         };
 
                         if effective_opcode == 0x2 {
-                            broadcast_to_room(&rooms, &current_room, peer_id, 0x2, &full_payload);
+                            broadcast_to_room(&rooms, &session.room, session.peer_id, 0x2, &full_payload);
                         } else if effective_opcode == 0x1 {
                             if let Ok(text) = std::str::from_utf8(&full_payload) {
                                 if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(text) {
                                     if parsed.get("type").and_then(|v| v.as_str()) == Some("join_room") {
                                         if let Some(room_val) = parsed.get("room").and_then(|v| v.as_str()) {
                                             let next_room = normalize_room_code(room_val);
-                                            if next_room != current_room {
-                                                remove_peer_from_room(&rooms, &current_room, peer_id);
-                                                current_room = next_room;
-                                                add_peer_to_room(
+                                            if next_room != session.room {
+                                                if move_peer_to_room(
                                                     &rooms,
-                                                    &current_room,
-                                                    peer_id,
-                                                    Arc::clone(&writer),
-                                                );
+                                                    &session.room,
+                                                    &next_room,
+                                                    session.peer_id,
+                                                    &writer,
+                                                ) {
+                                                    session.room = next_room;
+                                                } else {
+                                                    continue;
+                                                }
                                             }
                                         }
                                     }
-                                    broadcast_to_room(&rooms, &current_room, peer_id, 0x1, text.as_bytes());
+                                    broadcast_to_room(&rooms, &session.room, session.peer_id, 0x1, text.as_bytes());
                                 }
                             }
                         }
@@ -704,7 +955,6 @@ fn handle_lan_client(stream: TcpStream, port: u16, rooms: Arc<Mutex<RoomMap>>) {
                 }
             }
 
-            remove_peer_from_room(&rooms, &current_room, peer_id);
             return;
         }
     }
@@ -720,10 +970,16 @@ fn handle_lan_client(stream: TcpStream, port: u16, rooms: Arc<Mutex<RoomMap>>) {
 
 #[tauri::command]
 fn save_world_file(slot_id: String, content: String) -> Result<bool, String> {
+    if content.len() > MAX_DECOMPRESSED_WORLD_BYTES {
+        return Err("World save content exceeds maximum allowed size".to_string());
+    }
     let safe_id = sanitize_slot_id(&slot_id)?;
     let dir = worlds_dir()?;
     let target = dir.join(format!("{safe_id}.aetherworld.gz"));
     let compressed = gzip_compress(&content)?;
+    if compressed.len() > MAX_WORLD_ARCHIVE_BYTES {
+        return Err("Compressed world archive exceeds maximum allowed size".to_string());
+    }
     atomic_write_bytes(&target, &compressed)?;
     Ok(true)
 }
@@ -795,24 +1051,10 @@ fn delete_world_file(slot_id: String) -> Result<bool, String> {
 }
 
 #[tauri::command]
-fn save_aether_disk_file(path: String, contents: String) -> Result<(), String> {
-    let target = validate_safe_disk_path(&path)?;
-    if let Some(parent) = target.parent() {
-        if !parent.as_os_str().is_empty() {
-            fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-        }
-    }
-    fs::write(target, contents).map_err(|e| e.to_string())
-}
-
-#[tauri::command]
-fn load_aether_disk_file(path: String) -> Result<String, String> {
-    let target = validate_safe_disk_path(&path)?;
-    fs::read_to_string(target).map_err(|e| e.to_string())
-}
-
-#[tauri::command]
 fn export_blueprint_native(filename: String, content: String) -> Result<bool, String> {
+    if content.len() > MAX_BLUEPRINT_BYTES {
+        return Err("Blueprint content exceeds maximum allowed size".to_string());
+    }
     let safe_name = sanitize_blueprint_filename(&filename)?;
     let dir = blueprints_dir()?;
     let target = dir.join(safe_name);
@@ -851,6 +1093,12 @@ fn import_blueprint_native() -> Result<Option<String>, String> {
 
     match latest {
         Some((_, path)) => {
+            let len = fs::metadata(&path)
+                .map(|m| m.len())
+                .map_err(|e| format!("Failed to stat blueprint: {e}"))?;
+            if len > MAX_BLUEPRINT_BYTES as u64 {
+                return Err("Blueprint file exceeds maximum allowed size".to_string());
+            }
             let content =
                 fs::read_to_string(&path).map_err(|e| format!("Failed to read blueprint: {e}"))?;
             Ok(Some(content))
@@ -945,8 +1193,6 @@ fn main() {
             load_world_file,
             list_saved_worlds,
             delete_world_file,
-            save_aether_disk_file,
-            load_aether_disk_file,
             export_blueprint_native,
             import_blueprint_native,
             get_system_specs,
